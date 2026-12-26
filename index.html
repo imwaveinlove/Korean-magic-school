@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>서천학당 · 낮과 밤의 이야기</title>
+<meta name="claude:search" content="서천학당: 한국풍 마법학교를 돌아다니는 도트 RPG 게임. 사방신 진영을 고르고 검은 한복 교복을 꾸민 뒤 부적술과 오행 수업을 듣고, 밤에는 뒷산에서 괴이와 싸우며 이야기를 푼다. Korean magic school pixel art role-playing game.">
+<meta name="description" content="2030년 종로, 사방신을 따르는 아이들의 학교. 검은 한복을 입고 부적과 오행을 배우는 도트 RPG.">
+<meta name="theme-color" content="#0b1030">
+<link rel="icon" href="assets/emblems/cheongryong.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="게임 화면"></canvas>
+
+<div id="hud" hidden>
+  <div id="stat"><img id="crest" alt="" hidden><div><b id="hname"></b><div class="bar hp"><i id="hp"></i></div><div class="bar ki"><i id="ki"></i></div></div></div>
+  <div id="goal"><small id="place"></small><span id="goaltxt"></span></div>
+  <button id="menuBtn" type="button" aria-label="메뉴">수첩</button>
+  <div id="els" role="group" aria-label="오행 고르기"></div>
+  <div id="bosswrap" hidden><b id="bossname">우물의 목소리</b><div class="bar"><i id="bosshp"></i></div></div>
+</div>
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <div id="btns"><button id="bPow" type="button">권능</button><button id="bDash" type="button">걸음</button><button id="bAct" type="button">술법</button></div>
+</div>
+
+<div id="talk" hidden><canvas id="face" width="160" height="125"></canvas><div class="body"><div class="who"><b id="who"></b><small id="role"></small></div><p id="line"></p><div id="choices"></div></div><i id="next">▼</i></div>
+<div id="toast" aria-live="polite"></div>
+<div id="fade"></div>
+<div id="panel" hidden></div>
+
+<section id="title">
+  <div class="logo"><small>낮과 밤의 이야기 외전</small><h1>서천학당</h1><p>四方을 따르는 아이들의 학교</p></div>
+  <div class="menu"><button id="tCont" type="button" hidden>이어하기</button><button id="tNew" type="button">입학하기</button></div>
+</section>
+
+<script src="js/vendor/jj-sprite.js"></script>
+<script src="js/hanbok.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/art.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/story.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

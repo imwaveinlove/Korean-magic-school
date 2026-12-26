@@ -1,0 +1,74 @@
+{
+  "commit": "53e8f03",
+  "built": "2026-12-26T05:06:14.383Z",
+  "options": {
+    "hairStyle": [
+      "trident",
+      "part55",
+      "part28",
+      "twoblock",
+      "slick"
+    ],
+    "hairLen": [
+      "short",
+      "bob",
+      "long"
+    ],
+    "hairTie": [
+      "",
+      "tailUp",
+      "tailDown",
+      "tailMini",
+      "side",
+      "sideMini",
+      "braid",
+      "ponyHi",
+      "ponyLo"
+    ],
+    "glasses": [
+      "",
+      "round",
+      "square",
+      "sun"
+    ],
+    "glassesUp": [
+      false,
+      true
+    ],
+    "eyepatch": [
+      "",
+      "white",
+      "black"
+    ],
+    "face": [
+      "o",
+      "m",
+      "happy",
+      "flat",
+      "hot",
+      "sad"
+    ],
+    "view": [
+      "f",
+      "b",
+      "s"
+    ],
+    "hairBridge": [
+      "",
+      "#ffffff",
+      "#ffd23f",
+      "#ff7aa2",
+      "#5fb8ff",
+      "#b48cff"
+    ],
+    "swim": [
+      false,
+      true
+    ],
+    "gender": [
+      "m",
+      "f",
+      "n"
+    ]
+  }
+}
