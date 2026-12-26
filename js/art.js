@@ -22,9 +22,9 @@
       r(ov - 6, Ht - 9, w + 12, 9, O); r(ov - 5, Ht - 8, w + 10, 3, '#c9c3b8'); r(ov - 5, Ht - 5, w + 10, 4, '#a29b92');
       for (x = ov; x < ov + w; x += 14) r(x, Ht - 5, 1, 4, '#7f7870');
       // 벽
-      r(ov, top - 4, w, body + 3, O); r(ov + 1, top - 4, w - 2, body + 2, '#eadfc6');
+      r(ov, top - 4, w, body + 3, O); r(ov + 1, top - 4, w - 2, body + 2, o.wall || '#eadfc6');
       r(ov + 1, top - 4, w - 2, 9, '#b8a98d');
-      r(ov + 1, top + body - 14, w - 2, 12, '#c98f5e'); r(ov + 1, top + body - 14, w - 2, 1, '#6d3b28');
+      r(ov + 1, top + body - 14, w - 2, 12, o.base || '#c98f5e'); r(ov + 1, top + body - 14, w - 2, 1, '#6d3b28');
       // 기둥과 창
       var n = o.bays || Math.max(3, Math.round(w / 26)); if (n % 2 === 0) n++;
       var bw = (w - 4) / n, mid = n >> 1;
@@ -43,24 +43,23 @@
       // 단청 띠
       r(ov, top, w, 5, '#1f5a4c'); r(ov, top + 1, w, 1, '#3f9a7c');
       for (x = ov + 3; x < ov + w - 4; x += 8) { r(x, top + 2, 4, 2, acc); r(x + 1, top + 2, 2, 1, '#fff2d0'); r(x + 5, top + 2, 1, 2, '#e07a4a'); }
-      // 지붕: 처마 끝이 들린 곡선
-      var half = W / 2;
+      // 지붕: 처마 끝이 들린 곡선, 기왓골마다 볕과 그늘
+      var half = W / 2, T = o.tile || ['#262d3e', '#3b4458', '#56617a', '#8a95ab'];
       for (x = 0; x < W; x++) {
         var t = Math.abs(x + 0.5 - half) / half, lift = Math.round(Math.pow(t, 3.2) * 9);
         var ridge = 7, ytop = Math.max(ridge, ridge + Math.round(Math.max(0, (t - 0.72) / 0.28) * (roof - 18)));
         var ybot = roof + 1 - lift;
         if (ytop > ybot - 3) ytop = ybot - 3;
-        r(x, ytop, 1, ybot - ytop, '#3b4458');
-        if (x % 4 === 0) r(x, ytop, 1, ybot - ytop, '#262d3e');
-        if (x % 4 === 2) r(x, ytop, 1, ybot - ytop, '#56617a');
+        for (y = ytop; y < ybot; y++) { var m4 = x % 4, dn = (y - ytop) / (ybot - ytop), row = (y + (m4 < 2 ? 0 : 2)) % 5 === 0; r(x, y, 1, 1, m4 === 0 ? T[0] : row ? T[0] : m4 === 2 ? (dn < .35 ? T[3] : T[2]) : dn > .75 ? T[0] : T[1]); }
         r(x, ytop - 1, 1, 1, O);
-        r(x, ybot, 1, 1, x % 4 < 2 ? '#8a95ab' : '#5a657d'); r(x, ybot + 1, 1, 1, O); r(x, ybot + 2, 1, 1, x % 4 === 1 ? '#e0b354' : '#7a3b2a');
+        r(x, ybot, 1, 1, x % 4 < 2 ? T[3] : T[2]); r(x, ybot + 1, 1, 1, O); r(x, ybot + 2, 1, 1, x % 4 === 1 ? '#e0b354' : '#7a3b2a');
+        if (o.snow) { var sd = 3 + Math.round((ybot - ytop) * (.35 + .3 * A.noise(x / 9, 1, 4))); r(x, ytop - 1, 1, sd, '#f4f8fb'); r(x, ytop - 1 + sd, 1, 1, '#b4c8dc'); if (A.hash(x, 2, 2) > .5) r(x, ybot - 1, 1, 2, '#f4f8fb'); if (x % 9 === 4) r(x, ybot + 2, 1, 3 + x % 3, '#d5ebf7'); }
+        r(x, roof + 3, 1, 3, 'rgba(35,20,30,.38)');
       }
-      for (y = 13; y < roof - 4; y += 5) for (x = 8 + (y - 8); x < W - 8 - (y - 8); x++) if (x % 4 === 2) { r(x, y, 1, 1, '#262d3e'); }
       // 용마루
       var rs = Math.round(W * 0.13);
-      r(rs, 3, W - rs * 2, 5, O); r(rs + 1, 4, W - rs * 2 - 2, 3, '#4a556e'); r(rs + 1, 4, W - rs * 2 - 2, 1, '#8a95ab');
-      [rs - 1, W - rs - 4].forEach(function (q) { r(q, 0, 5, 9, O); r(q + 1, 1, 3, 6, '#5a657d'); r(q + 1, 2, 3, 1, acc); });
+      r(rs, 3, W - rs * 2, 5, O); r(rs + 1, 4, W - rs * 2 - 2, 3, T[2]); r(rs + 1, 4, W - rs * 2 - 2, 1, o.snow ? '#ffffff' : T[3]);
+      [rs - 1, W - rs - 4].forEach(function (q) { r(q, 0, 5, 9, O); r(q + 1, 1, 3, 6, T[2]); r(q + 1, 2, 3, 1, acc); });
       // 현판
       if (o.sign) { var sw = o.sign.length * 13 + 8, sx = Math.round(W / 2 - sw / 2); r(sx, roof - 9, sw, 17, O); r(sx + 1, roof - 8, sw - 2, 15, acc); r(sx + 2, roof - 7, sw - 4, 13, '#15131c'); c.fillStyle = '#ffe9b0'; c.font = '12px Galmuri11'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; for (i = 0; i < o.sign.length; i++) c.fillText(o.sign[i], sx + 5 + i * 13, roof + 4); }
     }, W / 2 | 0, Ht);

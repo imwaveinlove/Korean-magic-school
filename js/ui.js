@@ -139,7 +139,7 @@
   var ac, bgm = new Audio(), cur = ''; bgm.loop = true; bgm.volume = 0.32; H.muted = false;
   try { H.muted = localStorage.getItem('hd-mute') === '1'; } catch (e) { }
   H.setMute = function (m) { H.muted = m; try { localStorage.setItem('hd-mute', m ? '1' : '0'); } catch (e) { } if (m) bgm.pause(); else if (cur) bgm.play().catch(function () { }); };
-  H.bgm = function (n) { if (cur === n) return; cur = n; bgm.src = 'assets/bgm/' + n + '.mp3'; if (!H.muted) bgm.play().catch(function () { }); };
+  H.bgm = function (n) { n = (H.BGM && H.BGM[n]) || n; if (cur === n) return; cur = n; bgm.src = 'assets/bgm/' + n + '.mp3'; if (!H.muted) bgm.play().catch(function () { }); };
   var SND = { talk: [[520, .02, .03]], ok: [[660, .05], [880, .07]], shoot: [[700, .05], [420, .06]], hit: [[220, .07]], crit: [[330, .05], [660, .09]], hurt: [[160, .14]], coin: [[990, .05], [1320, .12]], good: [[523, .09], [659, .09], [784, .16]], bad: [[200, .12], [150, .16]], power: [[392, .08], [523, .08], [784, .08], [1046, .2]], door: [[180, .06], [140, .08]] };
   H.sfx = function (n) {
     if (H.muted) return;

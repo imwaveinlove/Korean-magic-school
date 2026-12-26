@@ -28,12 +28,20 @@ python3 -m http.server 8000   # http://localhost:8000
 | `js/vendor/jj-sprite.js` | 도트 키트 원본. **고치지 않는다** |
 | `js/hanbok.js` | 키트가 그린 머리·얼굴 위에 검은 한복을 덧그린다. 네 진영의 색, 깃, 노리개, 치마·바지 |
 | `js/cast.js` | 등장인물의 생김새 |
-| `js/art.js` · `js/maps.js` | 기와집·소품 도트 / 지도와 기숙사 가구 |
+| `js/art.js` · `js/scenery.js` | 기와집·소품 도트 / 사계절 나무, 바닥 결, 계절·실내 소품 |
+| `js/maps.js` | 지도와 기숙사 가구. 마당은 동 봄 · 남 여름 · 서 가을 · 북 겨울 |
+| `js/bgm.js` | 장면별 배경 음악 표 |
 | `js/story.js` | 이야기 단계, 대사, 인물 배치 |
 | `js/battle.js` · `js/minigames.js` | 전투 / 부적·약재 수업 |
 | `js/ui.js` · `js/main.js` | 대화창·가게·거울 / 조작·그리기·저장 |
 
-기록은 브라우저의 localStorage에 저장됩니다.
+서버와 DB는 없습니다. 기록은 브라우저의 localStorage(`seocheon-hakdang-v1`)에 저장되어, 기기·브라우저·주소가 바뀌면 이어지지 않습니다.
+
+## 배포 (Vercel)
+
+저장소를 가져오고 Framework Preset은 Other, 빌드 명령과 출력 폴더는 비워 둡니다. 환경변수도 없습니다. 보안 헤더와 캐시는 `vercel.json`, 배포에서 뺄 파일은 `.vercelignore`에 있습니다. `assets/`의 파일은 하루 동안 캐시되므로 내용을 바꿀 때는 파일 이름도 바꿉니다.
+
+음악 프롬프트는 `docs/music-prompts.md`에 있습니다.
 
 ## 도트 키트 갱신
 
