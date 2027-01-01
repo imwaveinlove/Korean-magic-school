@@ -15,7 +15,8 @@
   var advance = null, sel = 0;
   function portrait(who, face) {
     var c = $('face').getContext('2d'), ch = who === '{n}' ? H.me : who === '???' ? H.CAST['강하루'] : H.CAST[who]; c.clearRect(0, 0, 140, 160); c.imageSmoothingEnabled = false;
-    if (ch) { c.drawImage(H.portrait(ch, face), 0, 0); return; }
+    if (ch) { H.polyBust(c, ch, face) || c.drawImage(H.portrait(ch, face), 0, 0); return; }
+    if (c.canvas.width !== 140) { c.canvas.width = 140; c.canvas.height = 160; } c.canvas.style.imageRendering = ''; c.imageSmoothingEnabled = false;
     c.drawImage(H.portraitBack(who === '해치' ? 'baek' : 'hyeon'), 0, 0);
     if (who === '해치') { c.drawImage(H.beast('haechi', 0), 10, 11, 35, 40, 0, 4, 140, 160); return; }
     var b = H.portrait(H.CAST['서가온'], 'o', { bare: 1 }); c.drawImage(H.shadowOf(b, '#a48cf0'), 1, -1); c.drawImage(H.shadowOf(b, '#a48cf0'), -1, 0); c.drawImage(H.shadowOf(b, '#100b1c'), 0, 0);
@@ -97,8 +98,8 @@
       row('eyeL', '눈', pal(H.LOOK_COLORS.eye), 1); row('skin', '피부', SKIN.map(function (k, i) { return [k, i + 1 + '번']; }), 1);
       row('glasses', OPT.glasses[0], OPT.glasses[1]); row('glassColor', '안경테', pal(H.LOOK_COLORS.glass), 1); row('eyepatch', OPT.eyepatch[0], OPT.eyepatch[1]);
       var ch;
-      function draw() { ch = H.makePerson(Object.assign({}, L, { house: S.house })); sets.forEach(function (x) { x[0].classList.toggle('on', L[x[1]] === x[2]); }); bu.getContext('2d').drawImage(H.portrait(ch, 'o'), 0, 0); paint(); }
-      function paint() { var c = cv.getContext('2d'), im = H.person(ch, { view: views[(vi / 12 | 0) % 4], act: 'walk', i: vi % 6 }); c.clearRect(0, 0, 56, 58); c.drawImage(im, 0, 1); }
+      function draw() { ch = H.makePerson(Object.assign({}, L, { house: S.house })); sets.forEach(function (x) { x[0].classList.toggle('on', L[x[1]] === x[2]); }); var bc = bu.getContext('2d'); H.polyBust(bc, ch, 'o') || bc.drawImage(H.portrait(ch, 'o'), 0, 0); paint(); }
+      function paint() { var c = cv.getContext('2d'), im = H.polyAt(ch, { view: views[(vi / 12 | 0) % 4], act: 'walk', t: vi * .06 }, 4); if (im) { if (cv.width !== 224) { cv.width = 224; cv.height = 232; } c.clearRect(0, 0, 224, 232); c.drawImage(im, 112 - im.ax, 214 - im.ay); return; } im = H.person(ch, { view: views[(vi / 12 | 0) % 4], act: 'walk', i: vi % 6 }); c.clearRect(0, 0, 56, 58); c.drawImage(im, 0, 1); }
       draw(); tick = setInterval(function () { vi++; paint(); }, 110);
       if (first) s.append(H.el('p', 'sm', '치마와 바지는 누구나 고를 수 있고, 입학한 뒤에도 기숙사 거울에서 바꿀 수 있습니다.'));
       var f = H.el('div', 'row foot'); if (!first) f.append(H.btn('그만두기', function () { clearInterval(tick); close(false); }));

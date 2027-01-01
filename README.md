@@ -25,6 +25,7 @@ python3 -m http.server 8000   # http://localhost:8000
 
 | 파일 | 내용 |
 |---|---|
+| `js/poly.js` | 로우폴리 인물. 맵과 대화창에 나오는 사람을 WebGL 모형으로 그린다 ([설명](docs/character-lowpoly.md)) |
 | `js/person.js` | 사람·새끼 신수·해치 도트. 네 진영의 색, 한복, 머리 모양, 동작, 등불 빛 |
 | `js/portrait.js` | 대화할 때 나오는 상반신 그림과 표정 |
 | `js/cast.js` | 등장인물의 생김새 |

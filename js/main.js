@@ -1,7 +1,7 @@
 /* 화면 · 조작 · 이동 · 저장 */
 (function (H) {
   'use strict';
-  var $ = H.$, cv = $('game'), c = cv.getContext('2d'), VW = 320, VH = 180, B = H.battle, KEY = 'seocheon-hakdang-v1';
+  var $ = H.$, cv = $('game'), c = cv.getContext('2d'), VW = 320, VH = 180, K = 1, B = H.battle, KEY = 'seocheon-hakdang-v1';
   var keys = {}, stick = [0, 0], light = document.createElement('canvas'), lc = light.getContext('2d'), time = 0, hot = null;
   H.busy = 0;
   H.maxHp = function () { return 100 + H.S.lv * 8; };
@@ -59,7 +59,7 @@
   $('bAct').onpointerdown = function (e) { e.preventDefault(); if (!act()) keys.fire = 1; }; $('bAct').onpointerup = $('bAct').onpointercancel = $('bAct').onpointerleave = function () { keys.fire = 0; };
   $('bDash').onpointerdown = dash; $('bPow').onpointerdown = pow;
 
-  function resize() { var d = window.devicePixelRatio || 1, pw = innerWidth * d, ph = innerHeight * d, s = Math.max(1, Math.round(Math.min(pw / 300, ph / 190))); if (pw < ph) s = Math.max(1, Math.round(pw / 230)); VW = Math.ceil(pw / s); VH = Math.ceil(ph / s); cv.width = VW; cv.height = VH; light.width = VW; light.height = VH; cv.style.width = VW * s / d + 'px'; cv.style.height = VH * s / d + 'px'; c.imageSmoothingEnabled = false; }
+  function resize() { var d = window.devicePixelRatio || 1, pw = innerWidth * d, ph = innerHeight * d, s = Math.max(1, Math.round(Math.min(pw / 300, ph / 190))); if (pw < ph) s = Math.max(1, Math.round(pw / 230)); VW = Math.ceil(pw / s); VH = Math.ceil(ph / s); K = s; cv.width = VW * K; cv.height = VH * K; light.width = VW; light.height = VH; cv.style.width = VW * s / d + 'px'; cv.style.height = VH * s / d + 'px'; c.imageSmoothingEnabled = false; }
   addEventListener('resize', resize); resize();
 
   // ── 한 틱 ──
@@ -83,6 +83,12 @@
   }
   // ── 그리기 ──
   function drawPerson(ch, x, y, o) {
+    var q = H.polyAt && H.polyAt(ch, { view: o.view, face: o.face, act: o.act === 'dash' ? 'walk' : o.act, t: time + (ch.pid || 0) * .7 }, K);
+    if (q) {
+      var Xp = Math.round(x * K) / K, Yp = Math.round(y * K) / K, wt = H.S && w.map && w.map.wet ? w.map.wet(x, y) : 0;
+      if (wt) { c.save(); c.globalAlpha *= wt * .7; c.translate(Xp, Yp + 1); c.scale(1, -.8); c.drawImage(q, -q.ax / K, -q.ay / K, q.width / K, q.height / K); c.restore(); }
+      c.fillStyle = 'rgba(20,12,40,.28)'; c.beginPath(); c.ellipse(Xp, Yp - 1, 10, 3.6, 0, 0, 7); c.fill(); c.drawImage(q, Xp - q.ax / K, Yp - q.ay / K + 1, q.width / K, q.height / K); return;
+    }
     var im = H.person(ch, o), X = Math.round(x), Y = Math.round(y), L = Math.round(x - im.ax), wet = H.S && w.map && w.map.wet ? w.map.wet(x, y) : 0, r;
     if (wet) { c.globalAlpha = wet; for (r = 0; r < 34; r++) c.drawImage(im, 0, im.ay - 1 - r, im.width, 1, L + (r > 4 ? Math.round(Math.sin(time * 2.2 + r * .55) * (r / 20)) : 0), Y + 1 + r, im.width, 1); c.globalAlpha = 1; }   // 젖은 바닥에 비친 모습
     c.fillStyle = 'rgba(20,12,40,.3)'; c.fillRect(X - 9, Y - 2, 18, 3); c.fillRect(X - 7, Y - 3, 14, 5); c.drawImage(im, L, Y - im.ay + 1);
@@ -109,7 +115,7 @@
     var m = w.map, p = w.p, S = H.S, bo = B.boss, fx = bo ? p.x + Math.max(-VW * .3, Math.min(VW * .3, (bo.x - p.x) / 2)) : p.x, fy = bo ? p.y + Math.max(-VH * .35, Math.min(VH * .35, (bo.y - 74 - p.y) / 2)) : p.y, cx = Math.round(fx - VW / 2), cy = Math.round(fy - 12 - VH / 2);
     cx = m.w <= VW ? Math.round((m.w - VW) / 2) : Math.max(0, Math.min(m.w - VW, cx)); cy = m.h <= VH ? Math.round((m.h - VH) / 2) : Math.max(0, Math.min(m.h - VH, cy));
     if (w.shake > 0) { cx += Math.round(Math.sin(time * 90) * 2); }
-    w.cam = [cx, cy]; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = m.indoor ? '#17111d' : '#0b0d1c'; c.fillRect(0, 0, VW, VH); c.setTransform(1, 0, 0, 1, -cx, -cy);
+    w.cam = [cx, cy]; c.setTransform(K, 0, 0, K, 0, 0); c.fillStyle = m.indoor ? '#17111d' : '#0b0d1c'; c.fillRect(0, 0, VW, VH); c.setTransform(K, 0, 0, K, -cx * K, -cy * K);
     c.drawImage(m.bg, 0, 0); if (m.anim) m.anim(c, time); B.drawLow(c);
     var L = []; w.props.forEach(function (q) { if (!q.flat && q.x + 260 > cx && q.y + 10 > cy && q.x - 530 < cx + VW && q.y - 160 < cy + VH) L.push([q.y, function () { var over = !m.indoor && q.y > p.y + 4 && q.y - q.img.height < p.y - 6 && Math.abs(q.x - q.img.ax + q.img.width / 2 - p.x) < q.img.width / 2 && q.img.height > 40; if (over) c.globalAlpha = .55; c.drawImage(q.frames ? q.frames[(time * 4 + q.x | 0) % q.frames.length] : q.img, q.x - q.img.ax, q.y - q.img.ay); c.globalAlpha = 1; }]); });
     w.npcs.forEach(function (n, k) { L.push([n.y, function () { if (n.img) { if (n.beast) { var bi = H.beast(n.beast, blink(k + 2) === 'blink' ? 1 : 0, litAt(n.x, n.y)); c.fillStyle = 'rgba(20,12,40,.3)'; c.fillRect(n.x - 17, n.y - 2, 34, 4); c.drawImage(bi, n.x - bi.ax, n.y - bi.ay + 1); return; } c.drawImage(n.img, Math.round(n.x) - n.img.ax, Math.round(n.y) - n.img.ay); return; } drawPerson(n.ch, n.x, n.y, Object.assign({ view: n.view || 'f', face: n.face || mood(n.ch, k + 1), lit: litAt(n.x, n.y) }, pose(n, k + 1))); }]); });
@@ -150,7 +156,7 @@
   // ── 첫 화면: 낮과 밤이 번갈아 드는 학당 ──
   var tprops, tch;
   function drawTitle() {
-    c.setTransform(1, 0, 0, 1, 0, 0); var k = (Math.sin(time * .16 - .6) + 1) / 2, mix = H.mix, hz = Math.round(VH * .78);
+    c.setTransform(K, 0, 0, K, 0, 0); var k = (Math.sin(time * .16 - .6) + 1) / 2, mix = H.mix, hz = Math.round(VH * .78);
     var T = [mix('#6db4e8', '#0a1030', k), mix('#ffd9b0', '#3a2f78', k)]; for (var y = 0; y < hz; y += 6) { c.fillStyle = mix(T[0], T[1], y / hz); c.fillRect(0, y, VW, 6); }
     if (k > .4) { var q = H.art.rng(3); c.fillStyle = 'rgba(255,255,255,' + (k - .4) * 1.4 + ')'; for (var i = 0; i < 70; i++) c.fillRect(q() * VW | 0, q() * hz * .8 | 0, 1, 1); }
     var r = function (x, y, a, b, col) { c.fillStyle = col; c.fillRect(x, y, a, b); }; H.art.blob(r, VW * .8 | 0, VH * (.2 + k * .5) | 0, 13, 13, '#fff2c0'); H.art.blob(r, VW * .2 | 0, VH * (.72 - k * .5) | 0, 11, 11, '#f4f0ff'); H.art.blob(r, (VW * .2 | 0) + 5, (VH * (.72 - k * .5) | 0) - 3, 9, 9, mix(T[0], T[1], .3));
