@@ -87,7 +87,7 @@
     if (wet) { c.globalAlpha = wet; for (r = 0; r < 34; r++) c.drawImage(im, 0, im.ay - 1 - r, im.width, 1, L + (r > 4 ? Math.round(Math.sin(time * 2.2 + r * .55) * (r / 20)) : 0), Y + 1 + r, im.width, 1); c.globalAlpha = 1; }   // 젖은 바닥에 비친 모습
     c.fillStyle = 'rgba(20,12,40,.3)'; c.fillRect(X - 9, Y - 2, 18, 3); c.fillRect(X - 7, Y - 3, 14, 5); c.drawImage(im, L, Y - im.ay + 1);
   }
-  function pose(o, k) { return o.moving ? { act: 'walk', i: (o.walk / 5.5 | 0) % 6 } : { act: 'idle', i: ((time + k * .37) / .45 | 0) % 4 }; }
+  function pose(o, k) { return o.moving ? { act: 'walk', i: (o.walk / 4 | 0) % 6 } : { act: 'idle', i: ((time + k * .37) / .45 | 0) % 4 }; }
   /* 밤에는 가장 가까운 등불(또는 날아가는 술법)이 비추는 쪽이 밝아진다 */
   function litAt(x, y) {
     if (!w.map || !(H.S.night && !w.map.indoor || w.map.night)) return null; var b = null, bk = .12;
@@ -104,7 +104,7 @@
     c.globalAlpha = .1; for (var i = 0; i < 5; i++) { var x = (time * 9 + i * 260) % 1300 - 200, y = i * 173 % 640; if (x < cx + VW && x + 170 > cx && y < cy + VH && y + 70 > cy) c.drawImage(cloudI, Math.round(x), y); } c.globalAlpha = 1;
   }
   function draw() {
-    var m = w.map, p = w.p, S = H.S, bo = B.boss, fx = bo ? p.x + Math.max(-VW * .3, Math.min(VW * .3, (bo.x - p.x) / 2)) : p.x, fy = bo ? p.y + Math.max(-VH * .3, Math.min(VH * .3, (bo.y - 62 - p.y) / 2)) : p.y, cx = Math.round(fx - VW / 2), cy = Math.round(fy - 12 - VH / 2);
+    var m = w.map, p = w.p, S = H.S, bo = B.boss, fx = bo ? p.x + Math.max(-VW * .3, Math.min(VW * .3, (bo.x - p.x) / 2)) : p.x, fy = bo ? p.y + Math.max(-VH * .35, Math.min(VH * .35, (bo.y - 74 - p.y) / 2)) : p.y, cx = Math.round(fx - VW / 2), cy = Math.round(fy - 12 - VH / 2);
     cx = m.w <= VW ? Math.round((m.w - VW) / 2) : Math.max(0, Math.min(m.w - VW, cx)); cy = m.h <= VH ? Math.round((m.h - VH) / 2) : Math.max(0, Math.min(m.h - VH, cy));
     if (w.shake > 0) { cx += Math.round(Math.sin(time * 90) * 2); }
     w.cam = [cx, cy]; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = m.indoor ? '#17111d' : '#0b0d1c'; c.fillRect(0, 0, VW, VH); c.setTransform(1, 0, 0, 1, -cx, -cy);
@@ -129,8 +129,8 @@
     }
     (m.labels || []).forEach(function (l) { H.art.han(c, l[2], l[0], l[1], '#6a5230', 12); });
     B.foes.forEach(function (f) { B.drawFoeTop(c, f); });
-    w.npcs.concat(w.spots).forEach(function (n) { if (n.mark) { var y = Math.round(n.y - (n.h || 42) + Math.sin(time * 5) * 2), x = Math.round(n.x); c.fillStyle = '#17111d'; c.fillRect(x - 3, y - 10, 7, 13); c.fillStyle = '#ffd23f'; c.fillRect(x - 2, y - 9, 5, 7); c.fillRect(x - 1, y, 3, 2); } });
-    if (hot && !H.busy) H.bubble(c, hot.x, hot.y - (hot.mark ? (hot.h || 42) + 12 : (hot.h || 40)), hot.label || (hot.name + '에게 말 걸기'));
+    w.npcs.concat(w.spots).forEach(function (n) { if (n.mark) { var y = Math.round(n.y - (n.h || 38) + Math.sin(time * 5) * 2), x = Math.round(n.x); c.fillStyle = '#17111d'; c.fillRect(x - 3, y - 10, 7, 13); c.fillStyle = '#ffd23f'; c.fillRect(x - 2, y - 9, 5, 7); c.fillRect(x - 1, y, 3, 2); } });
+    if (hot && !H.busy) H.bubble(c, hot.x, hot.y - (hot.mark ? (hot.h || 38) + 12 : (hot.h || 37)), hot.label || (hot.name + '에게 말 걸기'));
     B.drawText(c);
     // 목적지 화살표
     var g = H.story.goal(), tg = target(g); if (tg && !H.busy) { var ddx = tg[0] - p.x, ddy = tg[1] - p.y, dd = Math.hypot(ddx, ddy); if (dd > 74) { var a = Math.atan2(ddy, ddx), ax = Math.round(p.x + Math.cos(a) * 36), ay = Math.round(p.y - 17 + Math.sin(a) * 36); c.save(); c.translate(ax, ay); c.rotate(a); c.fillStyle = '#17111d'; c.beginPath(); c.moveTo(8, 0); c.lineTo(-5, -7); c.lineTo(-5, 7); c.fill(); c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(5, 0); c.lineTo(-3, -4); c.lineTo(-3, 4); c.fill(); c.restore(); } }

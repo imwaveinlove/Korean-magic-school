@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #btns button:active{background:var(--hd)}
 
 #talk{position:fixed;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);width:min(880px,calc(100vw - 36px));min-height:158px;display:flex;gap:18px;padding:16px 22px 16px 16px;cursor:pointer}
-#face{width:160px;height:125px;flex:none;background:var(--fc,#8d8796);box-shadow:0 0 0 3px var(--ink);align-self:flex-start}
+#face{position:absolute;left:0;bottom:0;width:280px;height:320px;box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--wood),0 0 0 8px var(--ink)}#talk:not(.nar){padding-left:306px}
 #talk.nar #face{display:none}#talk.nar{text-align:center}#talk.nar .who{display:none}#talk.nar .body{padding:8px 14px}
 #talk .body{flex:1;min-width:0}
 .who b{color:var(--fd,#5d5768)}.who small{font-size:12px;margin-left:10px;color:#7b6d62}
@@ -63,9 +63,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .sheet{padding:22px 26px;width:min(860px,100%);max-height:calc(100dvh - 40px);overflow:auto;touch-action:pan-y}
 .sheet h2{font-size:24px;margin-bottom:10px}.sheet p.sm,.sm{font-size:12px;color:#6a5b52;line-height:1.7}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.foot{position:sticky;bottom:-22px;margin:18px -26px -22px;padding:12px 26px 18px;background:var(--hanji);justify-content:flex-end;z-index:1}
-.look{display:grid;grid-template-columns:230px 1fr;gap:24px}
-.look .pv{text-align:center}.look .pv canvas{width:224px;height:232px;background:var(--hd);box-shadow:0 0 0 3px var(--ink)}
-.look .pv .btn{margin-top:12px;font-size:12px;width:224px}
+.look{display:grid;grid-template-columns:280px 1fr;gap:24px}
+.look .pv{align-self:start}.look canvas{display:block;background:var(--hd);box-shadow:0 0 0 3px var(--ink)}.look .port{width:280px;height:320px}.look .spr{width:112px;height:116px;flex:none}.look .sub{display:flex;gap:14px;align-items:center;margin-top:14px}
+.look .sub .btn{flex:1;font-size:12px}
 .opt{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:12px;align-items:center;margin-bottom:9px}
 .opt>div{display:flex;flex-wrap:wrap;gap:6px}
 .opt button{padding:7px 9px;background:#fffaf0;box-shadow:0 0 0 2px #b8a684;min-height:32px;min-width:32px}
@@ -94,8 +94,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 @media (max-width:700px),(max-height:520px){
   html,body{font-size:16px}
-  #talk{min-height:120px;padding:12px;gap:12px;bottom:calc(16px + var(--sb))}#face{width:96px;height:75px}#line{min-height:48px}
-  .sheet{padding:16px}.foot{margin:12px -16px -16px;padding:10px 16px 14px;bottom:-16px}.sheet h2{font-size:20px}.look{grid-template-columns:1fr;gap:12px}.look .pv{display:flex;gap:14px;align-items:center;justify-content:center}.look .pv canvas{width:112px;height:116px}.look .pv .btn{width:110px;margin:0}
+  #talk{min-height:120px;padding:12px;gap:12px;bottom:calc(16px + var(--sb))}#face{width:140px;height:160px}#talk:not(.nar){padding-left:164px}#line{min-height:48px}
+  .sheet{padding:16px}.foot{margin:12px -16px -16px;padding:10px 16px 14px;bottom:-16px}.sheet h2{font-size:20px}.look{grid-template-columns:1fr;gap:12px}.look .pv{display:flex;gap:14px;align-items:flex-end;justify-content:center}.look .port{width:140px;height:160px}.look .sub{flex-direction:column;margin:0}
   .opt{grid-template-columns:48px 1fr}.opt input{font-size:16px}
   .gods{grid-template-columns:1fr 1fr}.gods button img.g{height:110px}.gods button img.e{width:48px;height:48px;margin-top:-26px}
   .tal{grid-template-columns:1fr;gap:12px;justify-items:center;text-align:center}.tal canvas{width:auto;height:46dvh}
@@ -104,5 +104,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   #toast{font-size:16px}.logo small{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){#next{animation:none}#fade{transition:none}}
+/* 세로로 든 휴대폰: 상반신은 대화창 위에 선다 */
+@media (max-width:700px) and (orientation:portrait){#face{bottom:calc(100% + 8px)}#talk:not(.nar){padding-left:12px}}
 /* 휴대폰을 눕혔을 때: 꾸미기 창은 모습과 고르기를 나란히 */
-@media (orientation:landscape) and (max-height:480px){.look{grid-template-columns:120px 1fr}.look .pv{flex-direction:column;align-self:start;position:sticky;top:0}.look .pv .btn{width:112px;margin:0}}
+@media (orientation:landscape) and (max-height:520px){.look{grid-template-columns:140px 1fr;gap:20px}.look .pv{display:block;position:sticky;top:0}.look .sub{flex-direction:row;gap:8px;margin-top:10px}.look .spr{width:56px;height:58px}.look .sub .btn{padding:6px 4px}}

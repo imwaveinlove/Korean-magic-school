@@ -26,6 +26,7 @@ python3 -m http.server 8000   # http://localhost:8000
 | 파일 | 내용 |
 |---|---|
 | `js/person.js` | 사람·새끼 신수·해치 도트. 네 진영의 색, 한복, 머리 모양, 동작, 등불 빛 |
+| `js/portrait.js` | 대화할 때 나오는 상반신 그림과 표정 |
 | `js/cast.js` | 등장인물의 생김새 |
 | `js/art.js` · `js/scenery.js` | 기와집·소품 도트 / 사계절 나무, 바닥 결, 계절·실내 소품 |
 | `js/maps.js` | 지도와 기숙사 가구. 마당은 동 봄 · 남 여름 · 서 가을 · 북 겨울 |

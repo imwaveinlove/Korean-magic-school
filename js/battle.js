@@ -17,7 +17,7 @@
     B.ki -= 8; B.cool = .27; H.sfx('shoot');
     var t = near(p.x, p.y - 8, 170), d = DV[p.dir];
     if (t) { var dx = t.x - p.x, dy = t.y - p.y, L = Math.hypot(dx, dy) || 1; d = [dx / L, dy / L]; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : dy > 0 ? 'f' : 'b'; }
-    p.cast = .34; B.shots.push({ x: p.x + d[0] * 18, y: p.y - 14 + d[1] * 8, vx: d[0] * 190, vy: d[1] * 190, el: B.el, dmg: B.dmg() * (B.sneak ? 2 : 1), life: 1.1, mine: 1, big: B.sneak });
+    p.cast = .34; B.shots.push({ x: p.x + d[0] * 18, y: p.y - 11 + d[1] * 8, vx: d[0] * 190, vy: d[1] * 190, el: B.el, dmg: B.dmg() * (B.sneak ? 2 : 1), life: 1.1, mine: 1, big: B.sneak });
     if (B.sneak) { B.sneak = false; B.hide = 0; }
   };
   B.hitFoe = function (f, dmg, el) {
@@ -101,11 +101,11 @@
     else if (f.boss) {
       bossImg = bossImg || H.shadowOf(H.person(H.CAST['서가온'], {}), '#120d1e'); bossFlash = bossFlash || H.shadowOf(bossImg, '#efe8ff'); B.rim = B.rim || H.shadowOf(bossImg, '#a48cf0'); var fl = Math.round(Math.sin(f.t * 2) * 3) - 4;
       // 검은 물에서 상반신만 솟아 있다
-      var w = bossImg.width * 2, top = y - 84 + fl, n = Math.min(42, 42 - (fl >> 1)), i;
+      var w = bossImg.width * 2, top = y - 92 + fl, n = Math.min(46, 46 - (fl >> 1)), i;
       [[24, 9, '#0b0815'], [19, 6, H.EL[f.el].c], [18, 5, '#120d1e']].forEach(function (e, k) { c.fillStyle = e[2]; var g = k === 1 ? Math.round(Math.sin(f.t * 3) * 2) : 0; for (var r = -e[1]; r <= e[1]; r++) { var q = Math.round((e[0] + g) * Math.sqrt(1 - r * r / ((e[1] + .4) * (e[1] + .4)))); c.fillRect(x - q, y + r, q * 2, 1); } });
       for (i = 0; i < 11; i++) { c.fillStyle = i % 3 ? '#120d1e' : H.EL[f.el].c; var h = 10 + Math.sin(f.t * 5 + i * 2) * 7; c.fillRect(x - 27 + i * 5, Math.round(y - h), 4, Math.round(h)); }
       [[-1, 0], [1, 0], [0, -1]].forEach(function (o) { c.drawImage(B.rim, 0, 0, 56, n, x - w / 2 + o[0], top + o[1], w, n * 2); }); c.drawImage(f.flash > 0 ? bossFlash : bossImg, 0, 0, 56, n, x - w / 2, top, w, n * 2);
-      c.fillStyle = H.EL[f.el].c; c.fillRect(x - 12, top + 57, 6, 6); c.fillRect(x + 6, top + 57, 6, 6); c.fillStyle = '#fff'; c.fillRect(x - 11, top + 58, 2, 3); c.fillRect(x + 7, top + 58, 2, 3);
+      c.fillStyle = H.EL[f.el].c; c.fillRect(x - 12, top + 74, 6, 6); c.fillRect(x + 6, top + 74, 6, 6); c.fillStyle = '#fff'; c.fillRect(x - 11, top + 75, 2, 3); c.fillRect(x + 7, top + 75, 2, 3);
       for (i = 0; i < 9; i++) { c.fillStyle = i % 2 ? '#1c1530' : '#120d1e'; c.fillRect(x - 20 + i * 5 - (i > 4 ? 1 : 0), y - 2 - Math.round(Math.abs(Math.sin(f.t * 2.4 + i)) * 3), 5, 5); }
     } else { var fr = (f.t * 4 | 0) % 2, k = f.el + fr, g = gw[k] || (gw[k] = H.art.gwi(H.EL[f.el].c, fr)); if (f.flash > 0) g = gw[k + 'w'] || (gw[k + 'w'] = H.shadowOf(g, '#fff')); c.drawImage(g, x - 12, y - 22); if (f.root > 0) { c.fillStyle = '#4f9a5c'; for (var r = 0; r < 5; r++) c.fillRect(x - 9 + r * 4, y - 6 - (r % 2) * 3, 2, 8); } }
   };
