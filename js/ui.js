@@ -17,10 +17,10 @@
     var c = $('face').getContext('2d'); c.clearRect(0, 0, 160, 125); c.imageSmoothingEnabled = false;
     var img, ch = who === '{n}' ? H.me : who === '???' ? H.CAST['강하루'] : who === '우물의 목소리' ? null : H.CAST[who];
     if (ch) img = H.person(ch, { face: face || 'o' });
-    else if (who === '해치') { img = H.art.haechi(); c.drawImage(img, 15, 0, 130, 140); return; }
+    else if (who === '해치') { img = H.beast('haechi', 0); c.drawImage(img, 12, 9, 32, 25, 0, 0, 160, 125); return; }
     else img = H.shadowOf(H.person(H.CAST['서가온'], {}), '#120d1e');
-    c.drawImage(img, 0, 0, img.width, 18, 80 - (img.width / 2) * 6.5, 4, img.width * 6.5, 18 * 6.5);
-    if (who === '우물의 목소리') { c.fillStyle = '#fff'; c.fillRect(56, 78, 14, 8); c.fillRect(90, 78, 14, 8); }
+    var top = ch && ch.tall ? 14 : 16; c.drawImage(img, 12, top, 32, 25, 0, 0, 160, 125);
+    if (who === '우물의 목소리') { c.fillStyle = '#fff'; c.fillRect(50, 65, 15, 10); c.fillRect(95, 65, 15, 10); }
   }
   function header(who, face) {
     var box = $('talk'), nar = !who; box.hidden = false; box.classList.toggle('nar', nar); $('choices').innerHTML = ''; $('next').hidden = true; $('line').textContent = '';
@@ -82,8 +82,8 @@
     var L = Object.assign({}, S.look), views = ['f', 'l', 'b', 'r'], vi = 0, tick;
     return H.panel(function (s, close) {
       s.append(H.el('h2', '', first ? '입학 원서' : '거울 앞'));
-      var g = H.el('div', 'look'), pv = H.el('div', 'pv'), cv = H.el('canvas'), op = H.el('div'); cv.width = 48; cv.height = 50; pv.append(cv); g.append(pv, op); s.append(g);
-      pv.append(H.btn('아무렇게나', function () { var r = function (a) { return a[Math.random() * a.length | 0]; }; ['hairStyle', 'hairLen', 'hairTie', 'bottom'].forEach(function (k) { L[k] = r(OPT[k][1])[0]; }); L.hair = r(Object.keys(JJ.SPRITE_COLORS.hair)); L.eyeL = r(Object.keys(JJ.SPRITE_COLORS.eye)); L.glasses = r(['', '', '', 'round', 'square']); draw(); }));
+      var g = H.el('div', 'look'), pv = H.el('div', 'pv'), cv = H.el('canvas'), op = H.el('div'); cv.width = 56; cv.height = 58; pv.append(cv); g.append(pv, op); s.append(g);
+      pv.append(H.btn('아무렇게나', function () { var r = function (a) { return a[Math.random() * a.length | 0]; }; ['hairStyle', 'hairLen', 'hairTie', 'bottom'].forEach(function (k) { L[k] = r(OPT[k][1])[0]; }); L.hair = r(Object.keys(H.LOOK_COLORS.hair)); L.eyeL = r(Object.keys(H.LOOK_COLORS.eye)); L.glasses = r(['', '', '', 'round', 'square']); draw(); }));
       var name;
       if (first) { var r = H.el('label', 'opt'); r.append(H.el('span', '', '이름')); var d = H.el('div'); name = H.el('input'); name.maxLength = 6; name.value = S.name || '이해온'; name.setAttribute('aria-label', '이름'); d.append(name); r.append(d); op.append(r); }
       var sets = [];
@@ -93,13 +93,13 @@
       row('bottom', OPT.bottom[0], OPT.bottom[1]);
       if (S.house) { row('accent', OPT.accent[0], OPT.accent[1]); row('norigae', '노리개', S.nori.map(function (k) { return [k, H.NORIGAE[k].name.replace(' 노리개', '')]; })); }
       row('hairStyle', OPT.hairStyle[0], OPT.hairStyle[1]); row('hairLen', OPT.hairLen[0], OPT.hairLen[1]); row('hairTie', OPT.hairTie[0], OPT.hairTie[1]);
-      row('hair', '머리색', pal(JJ.SPRITE_COLORS.hair), 1); row('hairBridge', '브릿지', [['', '없음'], ['#ffffff', '흰색'], ['#ffd23f', '노랑'], ['#ff7aa2', '분홍'], ['#5fb8ff', '파랑'], ['#b48cff', '보라']], 1);
-      row('eyeL', '눈', pal(JJ.SPRITE_COLORS.eye), 1); row('skin', '피부', SKIN.map(function (k, i) { return [k, i + 1 + '번']; }), 1);
-      row('glasses', OPT.glasses[0], OPT.glasses[1]); row('glassColor', '안경테', pal(JJ.SPRITE_COLORS.glass), 1); row('eyepatch', OPT.eyepatch[0], OPT.eyepatch[1]);
+      row('hair', '머리색', pal(H.LOOK_COLORS.hair), 1); row('hairBridge', '브릿지', [['', '없음'], ['#ffffff', '흰색'], ['#ffd23f', '노랑'], ['#ff7aa2', '분홍'], ['#5fb8ff', '파랑'], ['#b48cff', '보라']], 1);
+      row('eyeL', '눈', pal(H.LOOK_COLORS.eye), 1); row('skin', '피부', SKIN.map(function (k, i) { return [k, i + 1 + '번']; }), 1);
+      row('glasses', OPT.glasses[0], OPT.glasses[1]); row('glassColor', '안경테', pal(H.LOOK_COLORS.glass), 1); row('eyepatch', OPT.eyepatch[0], OPT.eyepatch[1]);
       var ch;
       function draw() { ch = H.makePerson(Object.assign({}, L, { house: S.house })); sets.forEach(function (x) { x[0].classList.toggle('on', L[x[1]] === x[2]); }); paint(); }
-      function paint() { var c = cv.getContext('2d'), im = H.person(ch, { view: views[(vi / 4 | 0) % 4], frame: vi % 4 === 1 ? 1 : vi % 4 === 3 ? 2 : 0 }); c.clearRect(0, 0, 48, 50); c.drawImage(im, 24 - im.ax, 14); }
-      draw(); tick = setInterval(function () { vi++; paint(); }, 260);
+      function paint() { var c = cv.getContext('2d'), im = H.person(ch, { view: views[(vi / 12 | 0) % 4], act: 'walk', i: vi % 6 }); c.clearRect(0, 0, 56, 58); c.drawImage(im, 0, 1); }
+      draw(); tick = setInterval(function () { vi++; paint(); }, 110);
       if (first) s.append(H.el('p', 'sm', '치마와 바지는 누구나 고를 수 있고, 입학한 뒤에도 기숙사 거울에서 바꿀 수 있습니다.'));
       var f = H.el('div', 'row foot'); if (!first) f.append(H.btn('그만두기', function () { clearInterval(tick); close(false); }));
       f.append(H.btn(first ? '원서 내기' : '이대로 입기', function () { clearInterval(tick); if (first) S.name = (name.value.trim() || '이해온'); S.look = L; H.refreshMe(); close(true); }, 1)); s.append(f);
@@ -114,7 +114,7 @@
       var g = H.el('div', 'grid2'); g.style.marginTop = '12px'; s.append(g);
       function item(name, desc, price, img, has, buy) { var d = H.el('div', 'item'); if (img) { var c = H.el('canvas'); c.width = c.height = 64; var k = Math.min(64 / img.width, 64 / img.height), x = c.getContext('2d'); x.imageSmoothingEnabled = false; k = k >= 1 ? Math.floor(k) : k; x.drawImage(img, (64 - img.width * k) / 2, (64 - img.height * k) / 2, img.width * k, img.height * k); d.append(c); } var t = H.el('div'); t.append(H.el('b', '', name), H.el('p', '', desc)); d.append(t); var b = H.btn(has ? '있음' : price + '닢', function () { H.S.coin -= price; buy(); H.sfx('coin'); H.save(); render(s, close); }); b.disabled = has || H.S.coin < price; d.append(b); g.append(d); }
       item('기력환', '체력을 50 되찾는다. 지금 ' + H.S.potion + '개', 12, null, false, function () { H.S.potion++; });
-      Object.keys(H.NORIGAE).forEach(function (k) { if (k === 'maedeup') return; var im = H.person(H.makePerson({ house: H.S.house, bottom: 'baji', accent: 'norigae', norigae: k, hair: '#2b2321' }), {}); var crop = H.art.cv(8, 8, function (r, c) { c.drawImage(im, -9, -17); }); item(H.NORIGAE[k].name, '거울 앞에서 바꿔 단다', 25, crop, H.S.nori.indexOf(k) >= 0, function () { H.S.nori.push(k); }); });
+      Object.keys(H.NORIGAE).forEach(function (k) { if (k === 'maedeup') return; var crop = H.norigaeIcon(k, H.S.house); item(H.NORIGAE[k].name, '거울 앞에서 바꿔 단다', 25, crop, H.S.nori.indexOf(k) >= 0, function () { H.S.nori.push(k); }); });
       Object.keys(H.FURN).forEach(function (k) { var f = H.FURN[k]; item(f.name, '기숙사 방에 놓인다', f.price, f.img(), !!H.S.furn[k], function () { H.S.furn[k] = 1; }); });
       var ft = H.el('div', 'row foot'); ft.append(H.btn('나가기', function () { close(); }, 1)); s.append(ft);
     });

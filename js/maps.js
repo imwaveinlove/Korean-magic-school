@@ -19,7 +19,7 @@
   }
   function lily(c, x, y, f) { A.blob(function (X, Y, w, h, k) { px(c, X, Y, w, h, k); }, x, y, 5, 3, '#1f5a44'); A.blob(function (X, Y, w, h, k) { px(c, X, Y, w, h, k); }, x, y - 1, 4, 2, '#5fae62'); px(c, x, y - 1, 5, 1, '#2f7f9c'); if (f) { px(c, x - 3, y - 5, 6, 3, '#e85f92'); px(c, x - 2, y - 7, 4, 3, '#ffb3cd'); px(c, x - 1, y - 5, 2, 1, '#ffe08a'); } }
   function floor(c, w, h, a, b, line, y0) {   // 마루널: 널마다 빛깔과 나뭇결이 다르다
-    var m = JJ.mix, T = [a, b, m(a, line, .22), m(a, '#fff2d0', .14)];
+    var m = H.mix, T = [a, b, m(a, line, .22), m(a, '#fff2d0', .14)];
     F(c, 0, y0 || 0, w, h - (y0 || 0), function (X, Y) { var row = Y / 12 | 0, off = A.hash(row, 1, 5) * 70 | 0, col = (X + off) / 62 | 0, fy = Y % 12, fx = (X + off) % 62; if (fy === 11) return line; if (fx === 0) return line; var t = T[A.hash(row, col, 9) * 4 | 0]; if (fy === 0) return m(t, '#fff2d0', .25); if ((fx === 3 || fx === 59) && fy === 5) return line; return A.noise(X / 16 + col * 7, Y * .8, row) > .72 ? m(t, line, .3) : t; });
     c.fillStyle = 'rgba(40,20,25,.28)'; c.fillRect(0, 50, w, 5); c.fillStyle = 'rgba(40,20,25,.14)'; c.fillRect(0, 55, w, 5); c.fillRect(0, 50, 5, h); c.fillRect(w - 5, 50, 5, h);
   }
@@ -57,8 +57,8 @@
       var w = 520, h = 262, pr = [P(A.city(w), 0, 150, null)];
       [60, 250, 450].forEach(function (x) { pr.push(P(A.lantern(), x, 172, sol(8, 5), { lamp: 70 })); });
       pr.push(P(A.pole(), 168, 166, sol(8, 5)), P(A.pole(), 354, 166, sol(8, 5)), P(A.vending(), 208, 166, sol(24, 8), { lamp: 46 }), P(A.moped(), 320, 180, sol(34, 7)), P(A.crate(), 104, 168, sol(22, 8)), P(A.crate(), 122, 174, sol(22, 8)), P(A.plant(), 476, 170, sol(12, 6)), P(A.plant(), 412, 168, sol(12, 6)));
-      return { name: '종로 뒷골목', w: w, h: h, night: true, spawn: [70, 205], paint: function (c) {
-        for (var y = 0; y < 150; y += 3) px(c, 0, y, w, 3, JJ.mix('#141a44', '#5a3f7c', y / 150));
+      return { name: '종로 뒷골목', wet: function (x, y) { return y > 184 && y < 246 ? .3 : 0; }, w: w, h: h, night: true, spawn: [70, 205], paint: function (c) {
+        for (var y = 0; y < 150; y += 3) px(c, 0, y, w, 3, H.mix('#141a44', '#5a3f7c', y / 150));
         for (var i = 0; i < 90; i++) px(c, A.hash(i, 1, 1) * w, A.hash(i, 2, 1) * 90, 1, 1, i % 5 ? '#aab4e8' : '#ffffff');
         A.blob(function (X, Y, W, Q, k) { px(c, X, Y, W, Q, k); }, 268, 18, 12, 12, '#fff2c8'); A.blob(function (X, Y, W, Q, k) { px(c, X, Y, W, Q, k); }, 264, 15, 4, 3, '#e8d6a0');
         for (var x = 0; x < w; x++) { var t = 104 - Math.sin(x / 70) * 16 - Math.sin(x / 23) * 4; px(c, x, t, 1, 60, '#232650'); }
@@ -153,7 +153,7 @@
     },
     dorm: function (hid) {
       var hs = H.HOUSES[hid] || H.HOUSES.cheong, out = { hyeon: [440, 186], baek: [128, 390], cheong: [752, 390], ju: [440, 586] }[hs.id], ch = { hyeon: '玄', baek: '虎', cheong: '龍', ju: '雀' }[hs.id], hc = hs.color === '#eef2f6' ? '#b9c4d0' : hs.color;
-      return Object.assign(interior({ acc: hs.color, out: out, props: [P(A.bed(hc), 40, 104, sol(32, 34), { id: 'bed' }), P(A.mirror(), 84, 72, sol(20, 8), { id: 'mirror' }), P(A.desk(), 236, 84, sol(32, 8)), P(A.pad(hc), 236, 98, null), P(A.bed(JJ.mix(hc, '#ffffff', .4)), 262, 168, sol(32, 34)), P(A.chest(hc), 34, 200, sol(44, 12)), P(A.books(2), 68, 198, sol(16, 6)), P(A.candle(), 212, 84, sol(6, 4))], floor: function (c, w, h) { floor(c, w, h, '#e0c48a', '#dabd80', '#b7975c'); A.rug(c, 92, 104, 104, 66, hs.dark, hc, hs.light); var r = function (x, y, W, Q, k) { px(c, x, y, W, Q, k); }; A.blob(r, 144, 137, 20, 14, hs.dark); A.blob(r, 144, 137, 18, 12, hs.light); A.han(c, ch, 144, 138, hs.dark, 12); }, paint: function (c) { [68, 218].forEach(function (x) { img(c, A.scroll(hc, ch), x, 44); }); for (var i = 0; i < 9; i++) { var X = 100 + i * 11, Y = 9 + Math.round(Math.sin(i / 8 * 3.14) * 4); for (var k = 0; k < 6; k++) px(c, X + k / 2, Y + k, 7 - k, 1, i % 2 ? hc : '#fff2d0'); } } }), { name: hs.dorm });
+      return Object.assign(interior({ acc: hs.color, out: out, props: [P(A.bed(hc), 40, 104, sol(32, 34), { id: 'bed' }), P(A.mirror(), 84, 72, sol(20, 8), { id: 'mirror' }), P(A.desk(), 236, 84, sol(32, 8)), P(A.pad(hc), 236, 98, null), P(A.bed(H.mix(hc, '#ffffff', .4)), 262, 168, sol(32, 34)), P(A.chest(hc), 34, 200, sol(44, 12)), P(A.books(2), 68, 198, sol(16, 6)), P(A.candle(), 212, 84, sol(6, 4))], floor: function (c, w, h) { floor(c, w, h, '#e0c48a', '#dabd80', '#b7975c'); A.rug(c, 92, 104, 104, 66, hs.dark, hc, hs.light); var r = function (x, y, W, Q, k) { px(c, x, y, W, Q, k); }; A.blob(r, 144, 137, 20, 14, hs.dark); A.blob(r, 144, 137, 18, 12, hs.light); A.han(c, ch, 144, 138, hs.dark, 12); }, paint: function (c) { [68, 218].forEach(function (x) { img(c, A.scroll(hc, ch), x, 44); }); for (var i = 0; i < 9; i++) { var X = 100 + i * 11, Y = 9 + Math.round(Math.sin(i / 8 * 3.14) * 4); for (var k = 0; k < 6; k++) px(c, X + k / 2, Y + k, 7 - k, 1, i % 2 ? hc : '#fff2d0'); } } }), { name: hs.dorm });
     },
     hill: function () {
       var w = 720, h = 640, pr = [], q = A.rng(77), solids = [[0, 0, w, 40], [0, 0, 20, h], [w - 20, 0, 20, h], [0, h - 16, 540, 16], [580, h - 16, 140, 16]];
@@ -183,7 +183,7 @@
     },
     under: function () {
       var w = 400, h = 330, pr = []; [[60, 110], [340, 110], [60, 260], [340, 260], [130, 90], [270, 90]].forEach(function (p) { pr.push(P(A.desk(), p[0], p[1], sol(32, 8))); }); pr.push(P(A.shelf(31), 34, 74, sol(48, 20)), P(A.shelf(33), 366, 74, sol(48, 20)), P(A.books(1), 88, 74, sol(16, 6)), P(A.books(3), 308, 74, sol(16, 6)), P(A.books(2), 30, 304, sol(16, 6)), P(A.moonjar(), 366, 306, sol(18, 6))); [[200, 70], [40, 180], [360, 180]].forEach(function (p) { pr.push(P(A.stoneLamp(), p[0], p[1], sol(12, 6), { lamp: 80 })); });
-      return { name: '우물 밑 옛 교실', w: w, h: h, night: true, spawn: [200, 236], paint: function (c) {
+      return { name: '우물 밑 옛 교실', wet: function () { return .22; }, w: w, h: h, night: true, spawn: [200, 236], paint: function (c) {
         floor(c, w, h, '#4a4058', '#443a52', '#2d2538'); room(c, w, h, '#7a6ff0'); c.fillStyle = 'rgba(30,20,60,.5)'; c.fillRect(0, 0, w, 50);
         F(c, 0, 50, w, h - 50, function (x, y) { var n = A.noise(x / 30, y / 18, 8); return n > .74 ? (n > .77 ? '#2b4f78' : '#5f7fae') : n < .16 ? '#352b45' : null; });   // 고인 물과 꺼진 마루
         A.circle(c, 200, 180, 84, '#8f7a4a', '#17111d');

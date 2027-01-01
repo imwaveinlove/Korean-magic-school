@@ -276,10 +276,10 @@
   function chat(n) { var c = CHAT[n], s = S().step, k = Object.keys(c).map(Number).filter(function (q) { return q <= s; }).pop() || 2; return function () { return say(n, c[k], s >= 15 ? 'happy' : 'o'); }; }
   var haechiImg;
   T.place = function (id) {
-    var s = S().step, n = [], sp = [], party = [], night = S().night, haru = s >= 9 && s < 14; haechiImg = haechiImg || H.art.haechi();
-    if (id === 'alley') n.push({ npc: 1, fixed: 1, name: '해치', img: haechiImg, x: 440, y: 196, fn: haechiGate, mark: s === 0, label: '돌짐승 살펴보기' });
+    var s = S().step, n = [], sp = [], party = [], night = S().night, haru = s >= 9 && s < 14; haechiImg = haechiImg || H.beast('haechi', 0);
+    if (id === 'alley') n.push({ npc: 1, fixed: 1, name: '해치', img: haechiImg, beast: 'haechi', h: 50, x: 440, y: 196, fn: haechiGate, mark: s === 0, label: '돌짐승 살펴보기' });
     if (id === 'yard') {
-      n.push({ npc: 1, fixed: 1, name: '해치', img: haechiImg, x: 384, y: 700, label: '해치에게 말 걸기', fn: lines([['해치', s < 2 ? '제단은 마당 한가운데다. 주작재를 돌아서 가거라.' : night ? '밤에 돌아다니는 걸 봤지만… 이 몸은 돌이라 못 본 걸로 하겠다.' : '이름은 잘 간수하고 있느냐, {n}.']]) });
+      n.push({ npc: 1, fixed: 1, name: '해치', img: haechiImg, beast: 'haechi', h: 50, x: 384, y: 700, label: '해치에게 말 걸기', fn: lines([['해치', s < 2 ? '제단은 마당 한가운데다. 주작재를 돌아서 가거라.' : night ? '밤에 돌아다니는 걸 봤지만… 이 몸은 돌이라 못 본 걸로 하겠다.' : '이름은 잘 간수하고 있느냐, {n}.']]) });
       if (!night || s === 1) {
         if (s >= 2) { Object.keys(MENTOR).forEach(function (k) { var m = MENTOR[k], own = k === S().house; if (m.name === '이정' && (s === 3 || s >= 5)) return; if (m.name === '박무진' && s >= 4) return; n.push(npc(m.name, m.pos.x, m.pos.y, s === 2 && own ? mentor : lines([own ? m.hi[2] : m.hi[1]]), { mark: s === 2 && own })); });
           if (s >= 4) n.push(npc('박무진', 700, 436, s === 4 || s >= 5 ? classEl : null, { mark: s === 4 })); }

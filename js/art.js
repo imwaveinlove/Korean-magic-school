@@ -131,16 +131,6 @@
       r(61, 41, 28, 24, O); r(62, 42, 26, 22, '#8d877c'); r(65, 45, 20, 16, '#3a3440'); r(66, 46, 18, 14, '#201b28');
     }, 75, 57);
   };
-  A.haechi = function () {   // 해치 석상 겸 문지기
-    return cv(26, 28, function (r) {
-      r(1, 22, 24, 6, O); r(2, 23, 22, 4, '#a8a49c');
-      r(5, 11, 16, 12, O); r(6, 12, 14, 11, '#7fb5a4'); r(6, 12, 14, 3, '#a5d6c4'); r(3, 1, 18, 13, O); r(4, 2, 16, 11, '#8fc7b4');
-      r(10, 0, 4, 3, '#e0b354'); [[4, 2], [8, 1], [14, 1], [18, 3], [4, 7]].forEach(function (p) { r(p[0], p[1], 3, 2, '#e9f7ea'); });
-      r(6, 6, 4, 3, '#fff'); r(14, 6, 4, 3, '#fff'); r(8, 7, 2, 2, O); r(14, 7, 2, 2, O); r(10, 9, 4, 2, '#c0563a'); r(7, 11, 10, 1, O); r(8, 12, 1, 1, '#fff'); r(15, 12, 1, 1, '#fff');
-      r(6, 20, 4, 3, '#cfeedd'); r(15, 20, 4, 3, '#cfeedd'); r(20, 13, 4, 4, '#e9f7ea'); r(21, 11, 3, 3, '#a5d6c4');
-      for (var i = 0; i < 6; i++) r(9 + (i % 3) * 4, 15 + (i / 3 | 0) * 3, 2, 1, '#558f7e');
-    }, 13, 26);
-  };
   A.jars = function () { return cv(44, 24, function (r) { [[9, 14, 8], [24, 12, 9], [37, 16, 6]].forEach(function (j) { blob(r, j[0], j[1], j[2], j[2], O); blob(r, j[0], j[1], j[2] - 1, j[2] - 1, '#7a4a36'); r(j[0] - j[2] + 3, j[1] - 3, 2, 5, '#b5785a'); r(j[0] - j[2] + 2, j[1] - j[2], j[2] * 2 - 3, 3, O); r(j[0] - j[2] + 3, j[1] - j[2], j[2] * 2 - 5, 2, '#94604a'); }); }, 22, 22); };
   A.well = function () { return cv(40, 46, function (r) { r(3, 6, 4, 32, O); r(4, 6, 2, 32, '#6d4634'); r(33, 6, 4, 32, O); r(34, 6, 2, 32, '#6d4634'); r(0, 2, 40, 7, O); r(1, 3, 38, 5, '#3b4458'); r(1, 3, 38, 1, '#8a95ab'); r(19, 9, 1, 14, '#c9b48a'); blob(r, 20, 31, 18, 9, O); blob(r, 20, 31, 17, 8, '#8f8b86'); blob(r, 20, 29, 13, 5, '#0a0812'); r(3, 31, 34, 9, '#8f8b86'); for (var x = 4; x < 36; x += 8) { r(x, 33, 6, 3, '#aaa59d'); r(x + 3, 37, 6, 3, '#7a756f'); } r(3, 40, 34, 2, O); r(9, 22, 3, 6, '#f4e6b8'); r(29, 23, 3, 6, '#f4e6b8'); r(10, 23, 1, 3, '#c0392b'); r(30, 24, 1, 3, '#c0392b'); }, 20, 42); };
   A.stele = function () { return cv(20, 32, function (r) { r(0, 25, 20, 7, O); r(1, 26, 18, 5, '#8f8b86'); r(3, 2, 14, 25, O); r(4, 3, 12, 23, '#b0aaa0'); r(5, 1, 10, 2, O); for (var y = 7; y < 23; y += 4) { r(6, y, 3, 2, '#6d6862'); r(11, y, 3, 2, '#6d6862'); } r(4, 14, 5, 1, '#6bb381'); }, 10, 30); };
@@ -165,15 +155,6 @@
       while (x < w) { var bw = 46 + (q() * 30 | 0), bh = 90 + (q() * 56 | 0), y = 150 - bh, base = ['#2a2f4a', '#33304e', '#252a40'][i % 3]; r(x, y, bw, bh, '#12121f'); r(x + 1, y + 1, bw - 2, bh, base); for (var yy = y + 7; yy < 104; yy += 13) for (var xx = x + 6; xx < x + bw - 8; xx += 12) { var on = q() > .5; r(xx, yy, 7, 7, on ? '#ffdf94' : '#1b1f35'); if (on) r(xx, yy + 5, 7, 2, '#d79a5a'); } r(x + 3, 116, bw - 6, 34, '#171826'); r(x + 5, 122, bw - 10, 28, q() > .4 ? '#ffcf7a' : '#3c4468'); r(x + 5, 135, bw - 10, 1, '#171826'); var n = N[i % 4], tt = T[i % 6]; r(x + 4, 104, bw - 8, 18, '#0d0d18'); r(x + 4, 104, bw - 8, 1, n); r(x + 4, 121, bw - 8, 1, n); han(c, tt, x + bw / 2, 114, n, 12); x += bw; i++; }
     }, 0, 150);
   };
-
-  /* 새끼 신수 (따라다님) — 두 장 */
-  var PETS = {
-    cheong: ['..YY..Y..', '.OBBBBO..', 'OBWBBWBO.', 'OBKBBKBO.', '.OBLLBO.O', '..OBBBOBO', '.OLBBBBO.', '.OBOOBO..'],
-    ju: ['...RR....', '..ORRO...', '.ORRRRO..', 'YRKRRKO.R', '.ORRRRORR', 'ORLLRRRRO', '.OLLRRRO.', '..OYOYO..'],
-    baek: ['.OO..OO..', '.OWOOWO..', 'OWWKWWWO.', 'OKWWWKWO.', '.OWPPWO.O', '.OWKWWKOW', 'OWWWWWWWO', '.OWOOWO..'],
-    hyeon: ['.........', '..OOOOO..', '.OVGVGVO.', 'OVGVGVGVO', 'OGVGVGVOO', '.OOOOOOKL', '.LLLLLLLO', '..LO.LO..']
-  };
-  A.pet = function (house) { var m = { O: O, Y: '#ffd23f', B: '#5db8f2', L: house === 'hyeon' ? '#8fc7a0' : house === 'ju' ? '#ffd9a0' : '#cfefff', W: '#ffffff', K: '#1a1420', R: '#f0573c', P: '#ffb4c4', V: '#5a4fc0', G: '#8f86f4' }; return cv(9, 8, function (r) { PETS[house].forEach(function (row, y) { for (var x = 0; x < 9; x++) if (row[x] !== '.') r(x, y, 1, 1, m[row[x]]); }); }, 5, 8); };
 
   /* 4급 부정: 오행 빛을 띤 먹 덩어리 */
   A.gwi = function (col, f) {

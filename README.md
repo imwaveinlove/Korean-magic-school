@@ -1,6 +1,6 @@
 # 서천학당 · 낮과 밤의 이야기 외전
 
-2030년 종로, 사방신을 따르는 아이들의 마법학교를 돌아다니는 도트 RPG입니다. 이야기는 DayNightStory의 세계관을, 캐릭터 도트는 honyang-spa-land의 도트 키트를 씁니다.
+2030년 종로, 사방신을 따르는 아이들의 마법학교를 돌아다니는 도트 RPG입니다. 이야기는 DayNightStory의 세계관을, 캐릭터 도트는 이 게임에서 직접 그립니다.
 
 ## 실행
 
@@ -25,8 +25,7 @@ python3 -m http.server 8000   # http://localhost:8000
 
 | 파일 | 내용 |
 |---|---|
-| `js/vendor/jj-sprite.js` | 도트 키트 원본. **고치지 않는다** |
-| `js/hanbok.js` | 키트가 그린 머리·얼굴 위에 검은 한복을 덧그린다. 네 진영의 색, 깃, 노리개, 치마·바지 |
+| `js/person.js` | 사람·새끼 신수·해치 도트. 네 진영의 색, 한복, 머리 모양, 동작, 등불 빛 |
 | `js/cast.js` | 등장인물의 생김새 |
 | `js/art.js` · `js/scenery.js` | 기와집·소품 도트 / 사계절 나무, 바닥 결, 계절·실내 소품 |
 | `js/maps.js` | 지도와 기숙사 가구. 마당은 동 봄 · 남 여름 · 서 가을 · 북 겨울 |
@@ -43,16 +42,7 @@ python3 -m http.server 8000   # http://localhost:8000
 
 음악 프롬프트는 `docs/music-prompts.md`에 있습니다.
 
-## 도트 키트 갱신
-
-honyang-spa-land의 `sprite-kit/dist/`에서 두 파일만 다시 복사합니다.
-
-```bash
-cp ../honyang-spa-land/sprite-kit/dist/jj-sprite.js js/vendor/
-cp ../honyang-spa-land/sprite-kit/dist/version.json js/vendor/jj-sprite.version.json
-```
-
-`hanbok.js`는 키트의 `JJ._grid`(글자 격자)로 머리카락 자리를 찾고, 몸이 15번째 줄부터 시작한다고 봅니다. 원본에서 몸의 위치가 바뀌면 `hanbok.js`의 `TOP`·`LOW` 자리를 맞춰야 합니다.
+캐릭터 도트를 고치거나 늘리는 법은 `docs/character-dots.md`에 있습니다.
 
 ## 세계관에서 가져온 것과 새로 지은 것
 
@@ -63,3 +53,4 @@ cp ../honyang-spa-land/sprite-kit/dist/version.json js/vendor/jj-sprite.version.
 
 - 휘장·사방신 그림·배경 음악: DayNightStory
 - 글꼴: [Galmuri](https://github.com/quiple/galmuri) (SIL OFL 1.1, `assets/font/Galmuri-LICENSE.txt`)
+- 캐릭터 도트를 만드는 방식(층 나누기, 면 방향 빛, 발 디딤): [Wet Pixels](https://github.com/imwaveinlove/wet-pixels)의 안내를 참고했습니다. 그쪽의 그림·영상·코드는 넣지 않았습니다.

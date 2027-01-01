@@ -63,9 +63,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .sheet{padding:22px 26px;width:min(860px,100%);max-height:calc(100dvh - 40px);overflow:auto;touch-action:pan-y}
 .sheet h2{font-size:24px;margin-bottom:10px}.sheet p.sm,.sm{font-size:12px;color:#6a5b52;line-height:1.7}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.foot{position:sticky;bottom:-22px;margin:18px -26px -22px;padding:12px 26px 18px;background:var(--hanji);justify-content:flex-end;z-index:1}
-.look{display:grid;grid-template-columns:220px 1fr;gap:24px}
-.look .pv{text-align:center}.look .pv canvas{width:192px;height:200px;background:var(--hd);box-shadow:0 0 0 3px var(--ink)}
-.look .pv .btn{margin-top:12px;font-size:12px;width:192px}
+.look{display:grid;grid-template-columns:230px 1fr;gap:24px}
+.look .pv{text-align:center}.look .pv canvas{width:224px;height:232px;background:var(--hd);box-shadow:0 0 0 3px var(--ink)}
+.look .pv .btn{margin-top:12px;font-size:12px;width:224px}
 .opt{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:12px;align-items:center;margin-bottom:9px}
 .opt>div{display:flex;flex-wrap:wrap;gap:6px}
 .opt button{padding:7px 9px;background:#fffaf0;box-shadow:0 0 0 2px #b8a684;min-height:32px;min-width:32px}
@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 @media (max-width:700px),(max-height:520px){
   html,body{font-size:16px}
   #talk{min-height:120px;padding:12px;gap:12px;bottom:calc(16px + var(--sb))}#face{width:96px;height:75px}#line{min-height:48px}
-  .sheet{padding:16px}.foot{margin:12px -16px -16px;padding:10px 16px 14px;bottom:-16px}.sheet h2{font-size:20px}.look{grid-template-columns:1fr;gap:12px}.look .pv{display:flex;gap:14px;align-items:center;justify-content:center}.look .pv canvas{width:128px;height:133px}.look .pv .btn{width:110px;margin:0}
+  .sheet{padding:16px}.foot{margin:12px -16px -16px;padding:10px 16px 14px;bottom:-16px}.sheet h2{font-size:20px}.look{grid-template-columns:1fr;gap:12px}.look .pv{display:flex;gap:14px;align-items:center;justify-content:center}.look .pv canvas{width:112px;height:116px}.look .pv .btn{width:110px;margin:0}
   .opt{grid-template-columns:48px 1fr}.opt input{font-size:16px}
   .gods{grid-template-columns:1fr 1fr}.gods button img.g{height:110px}.gods button img.e{width:48px;height:48px;margin-top:-26px}
   .tal{grid-template-columns:1fr;gap:12px;justify-items:center;text-align:center}.tal canvas{width:auto;height:46dvh}
@@ -104,3 +104,5 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   #toast{font-size:16px}.logo small{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){#next{animation:none}#fade{transition:none}}
+/* 휴대폰을 눕혔을 때: 꾸미기 창은 모습과 고르기를 나란히 */
+@media (orientation:landscape) and (max-height:480px){.look{grid-template-columns:120px 1fr}.look .pv{flex-direction:column;align-self:start;position:sticky;top:0}.look .pv .btn{width:112px;margin:0}}
