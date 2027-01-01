@@ -15,7 +15,7 @@ window.HD = window.HD || {};
   /* 어두워질수록 남보라로, 밝아질수록 볕 색으로 기운다 */
   function ramp(b) { return [mix(b, '#150f33', .7), mix(b, '#231848', .4), b, mix(b, '#fff1cf', .3), mix(b, '#fffaf0', .62)]; }
   function skinRamp(s) { return [mix(s, '#5e2342', .62), mix(s, '#b4505c', .34), s, mix(s, '#fffaf0', .4), mix(s, '#ffffff', .7)]; }
-  var CLOTH = ['#100d1d', '#1c1830', '#2b2643', '#433d62', '#6b648f'], WHITE = ['#6d6a8c', '#b4b2cc', '#eeeaf2', '#fffdf8', '#ffffff'], SHOE = ['#0d0a16', '#191526', '#2a243a', '#4a4262', '#6b648f'], GOLD = ['#6b4214', '#a9721f', '#e3b344', '#ffdf85', '#fff6d0'];
+  var CLOTH = ['#16151f', '#262533', '#353445', '#4b4a5f', '#6d6b85'], WHITE = ['#6d6a8c', '#b4b2cc', '#eeeaf2', '#fffdf8', '#ffffff'], SHOE = ['#0d0a16', '#191526', '#2a243a', '#4a4262', '#6b648f'], GOLD = ['#6b4214', '#a9721f', '#e3b344', '#ffdf85', '#fff6d0'];
 
   H.HOUSES = {
     cheong: { id: 'cheong', name: '청룡', han: '靑龍', dir: '동', el: '木', virtue: '인(仁)', color: '#2f9be6', dark: '#1c5f9c', light: '#a9dcff', power: '생장', powerDesc: '상처를 아물리고, 둘레의 괴이를 뿌리로 묶는다', img: 'cheongryong', dorm: '청룡재', pet: '새끼 청룡' },
@@ -66,7 +66,7 @@ window.HD = window.HD || {};
         if (lit && !q.g) { nl = Math.max(0, nx * lit.dx + q.ny * lit.dy); edge = !at(x + Math.round(lit.dx), y + Math.round(lit.dy)) ? 1 : 0; if (q.t < 0 && nl > .45 && t < 3 && lit.k > 1) t++; }
         col = q.r[t]; if (nl || edge) { var a = Math.round(Math.min(.75, (nl * .3 + edge * .5) * lit.k / 2) * 8) / 8; if (a) col = mix(col, lit.c, a); }
       } else {
-        var near = at(x, y + 1) || at(x, y - 1) || at(x + 1, y) || at(x - 1, y); if (!near || near.g) continue; if (near.w) { near = null; [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (d) { var v = at(x + d[0], y + d[1]); if (v && !v.w && !v.g) near = v; }); if (!near) continue; } col = P.black ? '#0a0810' : mix(near.r[0], INK, .62);
+        var near = at(x, y + 1) || at(x, y - 1) || at(x + 1, y) || at(x - 1, y); if (!near || near.g) continue; if (near.w) { near = null; [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (d) { var v = at(x + d[0], y + d[1]); if (v && !v.w && !v.g) near = v; }); if (!near) continue; } if (near.h) { var hu = at(x, y - 1), only = hu && hu.h && !at(x + 1, y) && !at(x - 1, y) && !at(x, y + 1); if (only) continue; if (y > 30 && (x * 5 + y * 3) % 4 === 0 && !at(x, y + 1) && !(hu && hu.h)) { c.fillStyle = near.r[0]; c.fillRect(x, y, 1, 1); continue; } } col = P.black ? '#0a0810' : mix(near.r[0], INK, .62);
       }
       c.fillStyle = col; c.fillRect(x, y, 1, 1);
     }
@@ -90,11 +90,11 @@ window.HD = window.HD || {};
 
   // ── 머리카락 그림판 ── 왼쪽 끝이 x=15, 첫 줄이 y=20. 0~3 어두움→밝음, * 윤기, w 흩날리는 가닥(외곽선 없음)
   var HAIR = {
-    trident: ['...........ww', '.............w', '.........1222221', '.......122332232221', '.....12233322333222221', '....1223332233332233221', '...122332223333223332211', '...12333223333**2333221.1', '..1223322333332233322122', '..122332233232233233221211', '.11232223322322332332212', '1122322332123223212332212', '1.123223321.22322.23322112', '..1223.231..2232..122322.1', '..122.121...122.1..1222211', '.112..12.....2......1.2211', '..12..1...............121', '..112.................211', '...11.................11', '....1................11'],
-    part55: ['', '..........1221221', '.......12223320333221', '.....122233332023333221', '....1222333322022333322', '...12223333220.0223333221', '...122333322.01.122333221', '..12233**3221.1.123332221', '..1223333221..1..12333221', '..1223332221..1..12233321', '..12233221.1.....12233221', '..1223321..1......1223321', '.112232211.........223321', '1.1223221..........123221', '..12222..............2221', '.112221...............1221', '..1221................1221', '..112.................2111', '...11.................11', '...1...................1'],
-    part28: ['', '.........122222221', '.......1223322222221', '.....12233332233202221', '....12233322233320023321', '...1223332233332001233221', '...1233322333320.0.123321', '..12233223**3201....23321', '..1233223333220.....23321', '..123322333220......12321', '..12322333220.......12321', '..1232233220........12321', '.1123223220...........2221', '1.12.23221............12221', '..1221222.............1222', '.112.121..............1221', '..12..1...............121', '..112.................211', '...11.................11', '....1.................1'],
-    twoblock: ['............ww', '.........1222221', '......12223322322221', '....122333223332233221', '...1223332233322333322211', '..12233322333**2333223221', '..1233322333322333322332', '..12332233322333222332221', '..1223223322332232233221', '..1122122322322232123221', '...112.12212212212.12211', '...00...1.12..1.1...100', '...00................00', '...00................00', '...00................00', '...0..................0'],
-    slick: ['...............w', '.........122222221', '.......12232232232221', '.....122323223223223221', '....12232322322322332221', '...1223232**232232323221', '...122322322322322323221', '..12232212212212212232221', '..122221.0..........22221', '..1222...0............2221', '..122...0.............221', '..122...0.............221', '..122.................221', '..122.................221', '..122.................221', '..112.................211', '..11...................11']
+    trident: ['', '', '', '', '..........22332211', '.......2233212332221', '..11122233213233212221', '....222332132332132221.1', '...2233*3213233213322221', '...2233**213233213233221', '..22333213213322133213221', '..22332213233221332132221', '.122322132332213321322221.1', '112213213221322132132212211', '1.2213213.132.1321.13221', '..221121..12...12...12221.1', '..12.1.1..1.....1...1.211', '..1.1................121', '...11................11', '....1................1'],
+    part55: ['', '', '', '', '..........22332211', '.......2233321233322.1', '.....222333210123332221', '.1.122233332100123333222', '..1222*33221...1223333222', '..223**3321.....123333222', '.122333321.......122333321', '.22333321.........12333222', '1122332211........1223322111', '1.2233211..........123322.1', '..2232201..........102322', '.1221211.............12221.1', '..12.11..............11221', '..1.11................121', '...11................11', '....1................1'],
+    part28: ['', '', '', '', '..........22332211', '..11...2233322123221', '...22222333221012332221', '....22233332210.123332221', '...2233*33221...12233322', '..2223**3221.....1233322', '..223332221.......1233322', '.1223322210.......12333221', '.122332221.........1233222.1', '11223222101........1232221', '1.222322.11..........232221', '..2221221.1..........12221.1', '..1221.11............11221', '..12.1.1..............121', '...11................11', '....1................1'],
+    twoblock: ['', '', '', '', '..........22332211.1', '..11...2233213322221', '...2222233213322133221', '....2223321332213321222.1', '...2233*32133221332132221', '...2233**213322133213322', '..12233213322133221332221', '.12222132211322132.1322211', '1.1211.12...12...12.1221.1', '....0..1.....1....1.0', '....00..............00', '....00..............00', '....00..............00', '....00..............00', '.....0..............0'],
+    slick: ['', '', '', '', '.........12222221', '......12232233223221', '.....1232233223322321', '....1232233**2323223221', '....12232232232232232221', '...122212212212212212221', '...1221...0........12221', '...122...0..........1221', '...12................121', '...12................121', '...12................121', '...12................121', '...12................121', '....1................1', '....0................0']
   };
   var SIDE = {
     trident: ['...........ww', '.........w', '........122222221', '......122332232222221', '....12233322333223222221', '...1223322333322333222221', '..122332233332233332233221', '..12332233**23333223322221', '.112322333223332233223221', '1.1232233223322332233221', '...12.2332232223322332221', '...1..1223.21223322332211', '......122..1122322332221', '......12...1122322332211', '......1....112223233221', '...........11222322221', '............112223221', '............112222211', '.............112221.1', '..............1121'],
@@ -102,18 +102,26 @@ window.HD = window.HD || {};
     twoblock: ['...........ww', '', '........122222221', '......122332232222221', '....12233322333223222221', '...1223322333322333222221', '..122332233332233332233221', '..12332233**2333322332222', '.112322333223332233223221', '1.1232233223322332232211', '...12.2332232211000111100', '...1..12.1..00000000000', '............00000000000', '.............0000000000', '.............000000000', '.............000000000', '............000000000', '.............0000000'],
     slick: ['', '', '........122222221', '......122232232222221', '.....1223233223322322221', '....122322332233223322221', '....122332233**3322332221', '.....12233223322332233221', '......1223322332233223321', '.......12233223322332232', '........1223322332233222', '.........122332233223321', '..........1223322332232', '..........112233223322', '...........11223322322', '...........1122322322', '............11222322', '.............112222', '..............1121']
   };
-  var BACK = ['', '', '........1222221221', '......12233221233221', '....122333322123333221', '...12333**332123333222', '...12333332212223333322', '..12333332212212333333221', '..12333322123321233332221', '..12333221233322123333211', '..12332212333322122333211', '..12332212333332212233321', '..12322123332332212233321', '..12321233321233221233321', '..12221233221123321233321', '..12212332212212332122221', '..11212322121121232122211', '...1112321.1211.12212111', '....11.121..1..1121.11'];
+  var BACK = ['', '', '', '', '.........12222221', '......12233221233221', '....122333322123333221', '...12333**332123333222', '...12333332212223333322', '..12333332212212333333221', '..12333322123321233332221', '..12333221233322123333211', '..12332212333322122333211', '.112332212333332212233321', '..12322123332332212233321', '..12321233321233221233321', '.1.2221233221123321233221', '...1221233221221233212221.1', '...11212322121121232122211', '....112321221211212212111', '....1.1221.12112.1221.1', '......112..1121..211', '.......1....11...1'];
   /* 뒤통수를 둥글게: 줄마다 오른쪽 끝을 맞춘다 */
   function fit(map, end) { return map.map(function (r, j) { var e = end[j]; if (!e || j < 2) return r; r = r.slice(0, e + 1).replace(/\.+$/, ''); while (r.length < e - 1) r += '332213'[r.length % 6]; return r.length >= e ? r.slice(0, e - 1) + '21' : r + '21'; }); }
-  var SE = [0, 0, 17, 20, 21, 22, 23, 23, 24, 24, 24, 24, 24, 24, 23, 23, 22, 22, 21, 19]; Object.keys(SIDE).forEach(function (k) { SIDE[k] = fit(SIDE[k], k === 'twoblock' ? SE.slice(0, 11) : SE); });
-  BACK = fit(BACK, [0, 0, 17, 19, 21, 22, 22, 23, 23, 23, 23, 23, 23, 23, 23, 22, 21]); BACK[15] = '...' + BACK[15].slice(3); BACK[16] = '....' + BACK[16].slice(4);
+  var SE = [0, 0, 17, 20, 21, 22, 23, 23, 24, 24, 24, 24, 23, 23, 22, 21, 20, 19]; Object.keys(SIDE).forEach(function (k) { SIDE[k] = ['', ''].concat(fit(SIDE[k].slice(0, 18), k === 'twoblock' ? SE.slice(0, 11) : SE)); });
+
+  /* 가르마·깐머리는 옆얼굴이 보이도록 앞쪽을 비운다 */
+  [['part55', 9, [5, 6, 8, 9, 10, 10, 10, 10, 10]], ['slick', 5, [6, 8, 9, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11]]].forEach(function (k) { k[2].forEach(function (n, j) { var r = SIDE[k[0]][k[1] + j]; if (r) SIDE[k[0]][k[1] + j] = '.'.repeat(n) + '1' + r.slice(n + 1); }); });
+
+  /* 뒤통수 쪽으로 뻗친 가닥 */
+  Object.keys(SIDE).forEach(function (k) { if (k !== 'slick') [[6, '1'], [7, '11'], [12, '1'], [13, '11'], [14, '.1'], [16, '1']].forEach(function (t) { if (k === 'twoblock' && t[0] > 9) return; if (SIDE[k][t[0]]) SIDE[k][t[0]] = SIDE[k][t[0]].slice(0, -1) + '2' + t[1]; }); });
+  [[9, '1'], [10, '.1']].forEach(function (t) { BACK[t[0]] += t[1]; }); BACK[6] = '..11' + BACK[6].slice(4); BACK[7] = '...' + '2' + BACK[7].slice(4); BACK[15] = '11' + BACK[15].slice(2);
+
   /* 이마에 드리운 머리 그늘 */
   function browShade(P, ch) { for (var y = HT - 1; y > 0; y--) for (var x = 0; x < W; x++) { var q = P.at(x, y), u = P.at(x, y - 1); if (q && q.r === ch.sR && q.t < 0 && u && (u.r === ch.hR || u.r === ch.bR) && y < 46) q.t = 1; } }
-  var FLY = { trident: [[26, 21], [25, 20], [24, 19], [23, 19], [22, 19], [21, 20], [39, 27], [40, 26], [41, 26]], part55: [[28, 20], [29, 19], [30, 19], [31, 19], [32, 20], [15, 30], [14, 31], [14, 32]], part28: [[30, 20], [31, 19], [32, 18], [33, 18], [34, 18], [35, 19], [40, 30], [41, 31], [41, 32]], twoblock: [[27, 20], [26, 19], [25, 19]], slick: [[34, 21], [35, 20], [36, 20]] };
+  var FLY = { trident: [[27, 23], [26, 22], [25, 21], [24, 21], [23, 21], [40, 28], [41, 27]], part55: [[28, 23], [28, 22], [29, 21], [30, 21], [31, 21], [32, 22], [15, 35], [14, 36]], part28: [[30, 23], [31, 22], [32, 21], [33, 21], [34, 21], [35, 22], [14, 30], [15, 29]], twoblock: [[27, 23], [26, 22], [25, 22], [38, 26], [39, 25]], slick: [[32, 23], [33, 22], [34, 22]] };
   function fly(P, ch, hx, hy, fl) { (FLY[ch.hairStyle] || FLY.trident).forEach(function (k) { wisp(P, ch, (fl ? 55 - k[0] : k[0]) + hx, k[1] + hy); }); }
+  function tone(k, c, j) { var e = Math.abs(c - 11) / 13, d = j + e * 5; if (k === 3 && d > 13.5) k = 2; else if (k === 2 && d > 14.5) k = 5; return k; }
   function paint(P, R, map, hx, hy, bR) {
     var id = ++P.n;
-    map.forEach(function (row, j) { for (var c = 0; c < row.length; c++) { var k = row[c]; if (k === '.') continue; var x = 15 + c + hx, y = 20 + j + hy; if (x < 0 || x >= W || y < 0 || y >= HT) continue; var r = bR && (c === 9 || c === 10 && j % 3) && k !== '0' && j < 16 ? bR : R, w = k === 'w'; if (w && P.p[y * W + x]) continue; P.p[y * W + x] = { r: r, nx: (c - 12.5) / 13 * .9, ny: (j - 9) / 11, b: 0, id: id, t: w ? 1 : k === '*' ? 4 : +k, w: w }; } });
+    map.forEach(function (row, j) { for (var c = 0; c < row.length; c++) { var k = row[c]; if (k === '.') continue; var x = 15 + c + hx, y = 20 + j + hy; if (x < 0 || x >= W || y < 0 || y >= HT) continue; var r = bR && (c === 9 || c === 10 && j % 3) && k !== '0' && j < 16 ? bR : R, w = k === 'w'; if (w && P.p[y * W + x]) continue; P.p[y * W + x] = { r: r, nx: (c - 12.5) / 13 * .9, ny: (j - 9) / 11, b: 0, id: id, t: w ? 1 : k === '*' ? 4 : tone(+k, c, j), w: w, h: 1 }; } });
   }
   /* 결이 흐르는 넓은 머리: 폭에 맞춰 가닥이 휘고 끝이 들쭉날쭉하다 */
   function mass(P, R, rows, n, o) {
@@ -142,17 +150,19 @@ window.HD = window.HD || {};
     if (face === 'blink') { row(0, L, y + 2, 0, n - 1); return; }
     if (face === 'happy') { row(0, L, y + 1, n === 2 ? 0 : 1, n === 2 ? 0 : 1); P.dot(L, 0, x, y + 2); P.dot(L, 0, x + n - 1, y + 2); return; }
     if (face === 'hot') { for (i = 0; i < 3; i++) { var d = i === 1 ? 1 : 0; P.dot(L, 0, s < 0 ? x + d * (n - 1) : x + n - 1 - d * (n - 1), y + i); if (n > 2) P.dot(L, 0, x + 1, y + i * (i === 1 ? 1 : 1)); } return; }
-    row(0, L, y, 0, n - 1); if (face === 'flat') { row(0, L, y + 1, 0, n - 1); row(1, E, y + 2, 0, n - 1); row(2, E, y + 3, 0, n - 1); return; }
-    row(0, E, y + 1, 0, n - 1); row(1, E, y + 2, 0, n - 1); row(2, E, y + 3, 0, n - 1); P.dot(WHITE, 3, x, y + 1); P.dot(E, 2, x + n - 1, y + 2); P.dot(E, 3, x + n - 1, y + 3); P.dot(L, 0, s < 0 ? x - 1 : x + n, y + 1);
+    row(0, L, y, 0, n - 1); var a = s < 0 && n > 2 ? 1 : 0, b = a + 1;   // 눈동자 두 칸은 안쪽, 속눈썹은 바깥으로 한 칸 더
+    if (face === 'flat') { P.dot(L, 0, x + a, y + 1); P.dot(L, 0, x + b, y + 1); P.dot(E, 1, x + a, y + 2); P.dot(E, 2, x + b, y + 2); return; }
+    P.dot(E, 1, x + a, y + 1); P.dot(E, 1, x + b, y + 1); P.dot(E, 2, x + a, y + 2); P.dot(E, 3, x + b, y + 2); P.dot(E, 0, x + (s < 0 ? b : a), y + 1);
   }
   function mouth(P, ch, x, y, face, side) {
-    var R = ['#8a3348', '#c25a68', '#e88a8e'];
-    if (face === 'happy') { P.dot(R, 0, x, y - 1); if (!side) P.dot(R, 0, x + 1, y - 1); P.dot(R, 2, x, y); if (!side) P.dot(R, 2, x + 1, y); } else if (face === 'm' || face === 'hot') { P.dot(R, 0, x, y); if (!side) P.dot(R, 0, x + 1, y); } else { P.dot(ch.sR, 0, x, y); if (!side) P.dot(ch.sR, 1, x + 1, y); }
+    var R = ['#8a4650', '#c25a68', '#d98a8e'], w = side ? 1 : 3;
+    if (face === 'happy') { for (var i = side ? 0 : 1; i < w; i++) P.dot(R, 0, x + i, y - 1); } else if (face === 'm' || face === 'hot') { P.dot(R, 0, x + (side ? 0 : 1), y - 1); if (!side) P.dot(R, 0, x + 2, y - 1); }
+    P.dot(ch.sR, 1, x, y); if (!side) P.dot(ch.sR, 1, x + 3, y);
   }
   function gearF(P, ch, hy) {
-    var y = 36 + hy, G = ch.glR, i;
-    if (ch.glasses) { [[21, 25], [30, 34]].forEach(function (e, n) { if (n && ch.eyepatch) return; for (var x = e[0]; x <= e[1]; x++) for (var k = 0; k < 5; k++) { var ed = x === e[0] || x === e[1] || k === 4; if (ch.glasses === 'sun') P.dot(SHOE, k === 0 && x < e[0] + 2 ? 4 : 1, x, y + k); else if (ed && !(k === 4 && ch.glasses === 'round' && (x === e[0] || x === e[1]))) P.dot(G, k === 4 ? 1 : 2, x, y + k); } }); for (i = 26; i < 30; i++) P.dot(G, 2, i, y + 1); }
-    if (ch.eyepatch) { var K = ch.eyepatch === 'white' ? WHITE : SHOE; P.part(K, [[y - 1, 31, 34], [y, 30, 35], [y + 1, 30, 35], [y + 2, 30, 35], [y + 3, 31, 34]], { ny: [-.3, .3] }); for (i = 0; i < 12; i++) P.dot(K, 1, 30 - i, y - 2 - (i * .55 | 0)); }
+    var y = 37 + hy, G = ch.glR, i;
+    if (ch.glasses) { [[21, 25], [30, 34]].forEach(function (e, n) { if (n && ch.eyepatch) return; for (var x = e[0]; x <= e[1]; x++) for (var k = 0; k < 4; k++) { var ed = x === e[0] || x === e[1] || k === 3; if (ch.glasses === 'sun') P.dot(SHOE, k === 0 && x < e[0] + 2 ? 4 : 1, x, y + k); else if (ed && !(k === 3 && ch.glasses === 'round') && !(k === 0 && ch.glasses === 'round')) P.dot(G, k === 3 ? 1 : 2, x, y + k); } }); for (i = 26; i < 30; i++) P.dot(G, 2, i, y + 1); }
+    if (ch.eyepatch) { var K = ch.eyepatch === 'white' ? WHITE : SHOE; P.part(K, [[y - 1, 31, 33], [y, 30, 34], [y + 1, 30, 34], [y + 2, 31, 34], [y + 3, 32, 33]], { ny: [-.3, .3] }); for (i = 0; i < 12; i++) P.dot(K, 1, 30 - i, y - 2 - (i * .55 | 0)); }
   }
   function horn(P, x, hy) { P.part(GOLD, [[16 + hy, x, x], [17 + hy, x - 1, x], [18 + hy, x - 1, x + 1], [19 + hy, x - 1, x + 1], [20 + hy, x - 2, x + 1], [21 + hy, x - 2, x + 1], [22 + hy, x - 2, x + 2]]); P.dot(GOLD, 1, x, 18 + hy); P.dot(GOLD, 1, x, 20 + hy); }
 
@@ -160,18 +170,18 @@ window.HD = window.HD || {};
   function legsFB(P, ch, q, back) {
     [[q.A, 0], [q.B, 1]].forEach(function (k) {
       var up = k[0][1], m = k[1] ? mir : function (r) { return r; }, robe = ch.bottom !== 'baji';
-      if (!robe) { P.part(ch.cR, m([[47, 23, 27], [48, 22, 27], [49 - up, 22, 26], [50 - up, 22, 26]])); P.part(ch.gR, m([[51 - up, 23, 26]])); }
-      else P.part(WHITE, m([[51 - up, 24, 26]]));
-      P.part(SHOE, m([[52 - up, 22, 26], [53 - up, 22, 26]]), { b: .2 }); if (!back) P.dot(WHITE, 1, k[1] ? 31 : 24, 52 - up);
+      if (!robe) { P.part(ch.cR, m([[49, 24, 27], [50, 24, 26], [51 - up, 24, 26]]), { round: .3 }); P.dot(ch.gR, 1, k[1] ? 30 : 25, 51 - up); P.dot(ch.gR, 1, k[1] ? 31 : 24, 51 - up); }
+      else P.part(WHITE, m([[51 - up, 25, 26]]), { b: -.5 });
+      P.part(SHOE, m([[52 - up, 24, 26], [53 - up, 24, 26]]), { b: .1 });
     });
   }
-  function folds(P, rows, ks) { rows.forEach(function (r) { var w = (r[2] - r[1] + 1) / 2, m = (r[1] + r[2] + 1) / 2; ks.forEach(function (k) { P.fold(Math.round(m + k * w), r[0], -1); P.fold(Math.round(m + k * w) - 1, r[0], .4); }); }); }
-  function trim(P, ch, rows) { var r = rows[rows.length - 1]; P.part(ch.gR, [r], { ny: [0, 0] }); for (var x = r[1] + 1; x < r[2]; x += 3) P.dot(GOLD, 3, x, r[0]); }
+  function folds(P, rows, ks) { rows.forEach(function (r) { var w = (r[2] - r[1] + 1) / 2, m = (r[1] + r[2] + 1) / 2; ks.forEach(function (k) { P.fold(Math.round(m + k * w), r[0], -.9); }); }); }
   function lower(P, ch, q, side) {
-    var rows, t = ch.tall, s = side ? Math.abs(q.sway) : q.sway;
-    if (ch.bottom === 'skirt') { rows = C(46, [5, 6, 7, 7, 8, 8]).map(function (r, i) { return [r[0], r[1] + (i > 2 ? s : 0), r[2] + (i > 2 ? s : 0)]; }); P.part(ch.cR, rows, { ny: [-.4, .3] }); folds(P, rows, [-.55, 0, .5]); trim(P, ch, rows); }
-    else if (ch.bottom === 'dopo') { rows = C(46 - t, [5, 5, 6, 6, 6, 7, 7, 7].slice(0, 6 + t)).map(function (r, i) { return [r[0], r[1] + (i > 4 ? s : 0), r[2] + (i > 4 ? s : 0)]; }); P.part(ch.cR, rows, { ny: [-.4, .3] }); folds(P, rows, side ? [0] : [-.5, .5]); var l = rows[rows.length - 1]; for (var x = l[1]; x <= l[2]; x++) P.dot(ch.gR, 1, x, l[0]); if (!side) rows.slice(2).forEach(function (r) { P.fold(28 + (r[0] > 49 ? s : 0), r[0], -1.2); }); }
-    else P.part(ch.cR, C(46, [5, 5]), { b: -.1 });
+    var rows, t = ch.tall, s = side ? Math.abs(q.sway) : q.sway, l, x;
+    if (ch.bottom === 'skirt') rows = C(48, [4, 5, 6, 6]).map(function (r, i) { return [r[0], r[1] + (i > 1 ? s : 0), r[2] + (i > 1 ? s : 0)]; });
+    else if (ch.bottom === 'dopo') rows = C(48 - t, [4, 4, 5, 5, 5, 5].slice(0, 4 + t)).map(function (r, i) { return [r[0], r[1] + (i > 2 ? s : 0), r[2] + (i > 2 ? s : 0)]; });
+    else { P.part(ch.cR, C(48, [4, 4]), { b: -.1 }); return; }
+    P.part(ch.cR, rows, { ny: [-.3, .3] }); folds(P, rows, side ? [0] : ch.bottom === 'dopo' ? [0] : [-.5, 0, .5]); l = rows[rows.length - 1]; for (x = l[1]; x <= l[2]; x++) P.dot(ch.gR, x === l[1] || x === l[2] ? 0 : 1, x, l[0]);
   }
   function paperCharm(P, x, y, glow) { var Y = ['#a9721f', '#e3b344', '#ffe08a', '#fff2b8', '#ffffff'], R = ['#8e1f22', '#b52a2a', '#c0392b', '#e05a4a', '#fff'], rows = [], i; for (i = 0; i < 7; i++) rows.push([y + i, x - 2, x + 2]); P.part(Y, rows, { round: .3 }); for (i = 1; i < 6; i++) P.dot(R, 2, x, y + i); [-1, 1].forEach(function (d) { P.dot(R, 2, x + d, y + 2); P.dot(R, 2, x + d, y + 4); }); [[-4, 1], [4, 3], [-4, 6], [0, -2]].forEach(function (k) { P.dot(glow, 3, x + k[0], y + k[1], 1); }); }
   function norigae(P, ch, x, y, sway) {
@@ -182,34 +192,31 @@ window.HD = window.HD || {};
   function armFB(P, ch, by, right, dy, cast, glow) {
     var m = right ? mir : function (r) { return r; }, y = by + dy;
     if (cast) { var h = cast === 1 ? -3 : 0; P.part(ch.cR, m([[42 + by, 21, 24], [43 + by + h, 17, 23], [44 + by + h, 16, 23], [45 + by + h, 16, 21], [46 + by + h, 17, 19]])); P.part(ch.gR, m([[43 + by + h, 15, 16], [44 + by + h, 15, 16], [45 + by + h, 15, 16]])); P.part(ch.sR, m([[43 + by + h, 12, 14], [44 + by + h, 12, 14]])); if (cast === 1) paperCharm(P, right ? 43 : 12, 33 + by, glow); else [[9, 42], [7, 44], [10, 46], [5, 43]].forEach(function (k, i) { P.dot(glow, 3 + i % 2, right ? 55 - k[0] : k[0], k[1] + by, 1); }); return; }
-    P.part(ch.cR, m([[42 + y, 22, 24], [43 + y, 21, 24], [44 + y, 20, 23], [45 + y, 19, 23], [46 + y, 18, 22]])); P.part(ch.gR, m([[47 + y, 18, 21]])); P.part(ch.sR, m([[48 + y, 18, 20], [49 + y, 19, 20]]));
+P.part(ch.cR, m([[43 + y, 23, 24], [44 + y, 22, 24], [45 + y, 21, 23], [46 + y, 20, 22]])); P.part(ch.gR, m([[47 + y, 20, 22]]), { b: -.3 }); P.part(ch.sR, m([[48 + y, 20, 21], [49 + y, 20, 21]]), { b: -.2 });
   }
   function torso(P, ch, by, back) {
-    P.part(ch.cR, [[42 + by, 24, 31], [43 + by, 23, 32], [44 + by, 23, 32], [45 + by, 23, 32], [46 + by, 23, 32]].concat(by < 0 && ch.tall ? [[47 + by, 23, 32]] : []), { ny: [-.5, .4] });
-    if (back) { for (var x = 25; x < 31; x++) P.dot(ch.gR, 2, x, 42 + by); P.fold(27, 44 + by, -1); P.fold(27, 45 + by, -1); } else {
-      [[25, 42, 2], [26, 43, 2], [27, 44, 2], [28, 45, 1], [30, 42, 2], [29, 43, 1]].forEach(function (k) { P.dot(ch.gR, k[2], k[0], k[1] + by); }); [[26, 42], [27, 43], [28, 44], [29, 42], [28, 43]].forEach(function (k) { P.dot(WHITE, 3, k[0], k[1] + by); }); P.dot(ch.sR, 1, 27, 42 + by); P.dot(ch.sR, 1, 28, 42 + by);
-      if (ch.bottom !== 'dopo') { P.dot(ch.gR, 3, 29, 45 + by); P.dot(ch.gR, 2, 30, 45 + by); P.dot(ch.gR, 2, 30, 46 + by); P.dot(ch.gR, 1, 30, 47 + by); }
-    }
-    if (ch.bottom === 'dopo') { P.part(ch.gR, [[46 + by, 23, 32]], { ny: [0, 0] }); if (!back) { P.dot(GOLD, 3, 27, 46 + by); P.dot(GOLD, 2, 28, 46 + by); P.dot(ch.gR, 2, 28, 47 + by); P.dot(ch.gR, 1, 28, 48 + by); } }
+    var rows = [[43 + by, 25, 30], [44 + by, 24, 31], [45 + by, 24, 31], [46 + by, 24, 31], [47 + by, 24, 31], [48 + by, 24, 31]]; if (by < 0 && ch.tall) rows.push([49 + by, 24, 31]); P.part(ch.cR, rows, { ny: [-.5, .3] });
+    if (back) { for (var x = 26; x < 30; x++) P.dot(ch.gR, 1, x, 43 + by); P.fold(27, 45 + by, -1); P.fold(27, 46 + by, -1); }
+    else { [[25, 43, 2], [26, 44, 2], [27, 45, 2], [28, 46, 1], [30, 43, 1], [29, 44, 1]].forEach(function (k) { P.dot(ch.gR, k[2], k[0], k[1] + by); }); [[26, 43], [27, 44], [28, 45], [29, 43], [28, 44]].forEach(function (k) { P.dot(WHITE, 2, k[0], k[1] + by); }); P.dot(ch.sR, 1, 27, 43 + by); P.dot(ch.sR, 1, 28, 43 + by); if (ch.bottom !== 'dopo') { P.dot(ch.gR, 2, 29, 46 + by); P.dot(ch.gR, 1, 29, 47 + by); } }
+    if (ch.bottom === 'dopo') { for (x = 24; x < 32; x++) P.dot(ch.gR, 1, x, 47 + by); if (!back) { P.dot(ch.gR, 3, 27, 47 + by); P.dot(ch.gR, 2, 27, 48 + by); P.dot(ch.gR, 1, 27, 49 + by); } }
   }
   function front(P, ch, q, face) {
     var by = q.bob - ch.tall, hy = by, T = ch.hairTie, n = tieLen(ch), lift = q.act === 'walk' ? Math.round(q.arm / 3) : 0, sl = ch.hairStyle === 'slick' || ch.hairStyle === 'twoblock';
     if (T === 'ponyHi') tail(P, ch, 35, 21 + hy, n + 1, 7, { out: 7, lag: q.sway }); if (T === 'tailUp') { tail(P, ch, 19, 23 + hy, n + 1, 7, { out: -6, lag: q.sway }); tail(P, ch, 37, 23 + hy, n + 1, 7, { out: 6, lag: q.sway }); }
     if (T === 'side') tail(P, ch, 38, 27 + hy, n, 7, { out: 4, lag: q.sway }); if (T === 'sideMini') tail(P, ch, 37, 24 + hy, 9, 5, { out: 4 }); if (T === 'tailDown') { tail(P, ch, 18, 36 + hy, n - 8, 6, { lag: q.sway, out: -2 }); tail(P, ch, 38, 36 + hy, n - 8, 6, { lag: q.sway, out: 2 }); }
-    if (ch.hairLen === 'long' && !T) { mass(P, ch.hR, rowsOf(30 + hy, [11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11, 11, 11, 10], 0, q.sway), 8, { full: 1 }); wisp(P, ch, 15 + q.sway, 50 + hy); wisp(P, ch, 41 + q.sway, 49 + hy); }
-    else if (ch.hairLen === 'bob' && !T) mass(P, ch.hR, rowsOf(32 + hy, [11, 11, 11, 11, 12, 12, 12, 12, 12, 11, 10], 0, 0), 7, { full: 1 });
-    else mass(P, ch.hR, rowsOf(30 + hy, [11, 11, 11, 11, 10, 10, 10, 9, 9, 8, 7], 0, 0), 6, { dark: 1, full: 1 });
+    if (ch.hairLen === 'long' && !T) { mass(P, ch.hR, rowsOf(32 + hy, [10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 10, 9], 0, q.sway), 8, { full: 1 }); wisp(P, ch, 15 + q.sway, 50 + hy); wisp(P, ch, 41 + q.sway, 49 + hy); }
+    else if (ch.hairLen === 'bob' && !T) mass(P, ch.hR, rowsOf(33 + hy, [10, 10, 10, 10, 11, 11, 11, 11, 11, 10, 9], 0, 0), 7, { full: 1 });
+    else mass(P, ch.hR, rowsOf(32 + hy, [9, 9, 9, 9, 9, 8, 8, 7, 7, 6], 0, 0), 6, { dark: 1, full: 1 });
     legsFB(P, ch, q); lower(P, ch, q); torso(P, ch, by); armFB(P, ch, by, 0, lift, q.cast, q.glow); armFB(P, ch, by, 1, -lift); norigae(P, ch, 25, 46 + by, q.sway);
     // 얼굴
-    P.part(ch.sR, sh(C(26, [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 8, 7, 5]), 0, hy), { ny: [0, 0], round: 0 });
-    var x;
-    if (sl) { P.part(ch.sR, sh([[35, 17, 18], [36, 17, 18], [37, 18, 18]], 0, hy)); P.part(ch.sR, mir(sh([[35, 17, 18], [36, 17, 18], [37, 18, 18]], 0, hy))); }
-    [20, 21, 34, 35].forEach(function (k) { P.dot(ch.blR, 2, k, 39 + hy); }); if (face === 'hot' || face === 'happy') [22, 23, 32, 33].forEach(function (k) { P.dot(ch.blR, 2, k, 39 + hy); });
-    eye(P, ch, 22, 36 + hy, -1, face, 0); eye(P, ch, 31, 36 + hy, 1, face, 1); mouth(P, ch, 27, 40 + hy, face);
-    if (face === 'm' || face === 'hot') { P.dot(ch.lash, 0, 25, 35 + hy); P.dot(ch.lash, 0, 30, 35 + hy); P.dot(ch.lash, 0, 24, 34 + hy); P.dot(ch.lash, 0, 31, 34 + hy); }
+    P.part(ch.sR, sh(C(28, [7, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 6, 5]), 0, hy), { ny: [0, 0], round: 0 }); var x;
+    if (sl) { P.part(ch.sR, sh([[36, 19, 20], [37, 19, 20], [38, 20, 20]], 0, hy)); P.part(ch.sR, mir(sh([[36, 19, 20], [37, 19, 20], [38, 20, 20]], 0, hy))); }
+    [21, 34].forEach(function (k) { P.dot(ch.sR, 1, k, 37 + hy); P.dot(ch.sR, 1, k, 38 + hy); P.dot(ch.blR, 2, k, 39 + hy); }); if (face === 'hot' || face === 'happy') [22, 23, 32, 33].forEach(function (k) { P.dot(ch.blR, 2, k, 40 + hy); });
+    eye(P, ch, 22, 37 + hy, -1, face, 0); eye(P, ch, 31, 37 + hy, 1, face, 1); mouth(P, ch, 26, 41 + hy, face);
+    if (face === 'm' || face === 'hot') { P.dot(ch.lash, 0, 25, 36 + hy); P.dot(ch.lash, 0, 30, 36 + hy); }
     paint(P, ch.hR, HAIR[ch.hairStyle] || HAIR.trident, 0, hy, ch.bR); browShade(P, ch); fly(P, ch, 0, hy); gearF(P, ch, hy);
     if (T === 'tailUp') [[18, 24], [35, 24]].forEach(function (k) { P.part(ch.gR, [[k[1] + hy, k[0], k[0] + 2], [k[1] + 1 + hy, k[0], k[0] + 2]]); });
-    if (ch.hairLen === 'long' && !T || ch.hairLen === 'bob' && !T) { var ln = ch.hairLen === 'long' ? 11 : 5; [0, 1].forEach(function (s) { for (var i = 0; i < ln; i++) { var a = s ? 36 : 17, b = s ? 38 : 19; for (var x2 = a; x2 <= b; x2++) if (!(i > ln - 3 && x2 === (s ? b : a))) P.dot(ch.hR, x2 === (s ? a : b) ? 0 : x2 === (s ? b : a) ? 1 : 2, x2 + (i > 6 ? q.sway : 0), 38 + i + hy); } }); }
+    if (ch.hairLen === 'long' && !T || ch.hairLen === 'bob' && !T) { var ln = ch.hairLen === 'long' ? 11 : 5; [0, 1].forEach(function (s) { for (var i = 0; i < ln; i++) { var a = s ? 34 : 19, b = s ? 36 : 21; for (var x2 = a; x2 <= b; x2++) if (!(i > ln - 3 && x2 === (s ? b : a))) P.dot(ch.hR, x2 === (s ? a : b) ? 0 : x2 === (s ? b : a) ? 1 : 2, x2 + (i > 6 ? q.sway : 0), 39 + i + hy); } }); }
     if (T === 'braid') tail(P, ch, 36, 38 + hy, Math.max(7, n - 15), 4, { braid: 1, noTie: 1, lag: q.sway }); if (T === 'ponyLo') tail(P, ch, 36, 38 + hy, Math.max(7, n - 14), 5, { lag: q.sway });
     if (ch.extra === 'horn') horn(P, 24, hy);
   }
@@ -226,24 +233,24 @@ window.HD = window.HD || {};
   }
   function side(P, ch, q, face, flip) {
     var by = q.bob - ch.tall, hy = by, hx = q.lean ? -2 : 0, T = ch.hairTie, n = tieLen(ch), robe = ch.bottom !== 'baji', tr = Math.abs(q.sway), hs = ch.hairStyle;
-    function leg(k, far) { var x = 28 - k[0], up = k[1], b = far ? -.6 : 0; if (!robe) P.part(ch.cR, [[47, 25, 30], [48, Math.round((27 + x) / 2) - 2, Math.round((28 + x) / 2) + 2], [49 - up, x - 2, x + 2], [50 - up, x - 2, x + 2]], { b: b }); P.part(robe ? WHITE : ch.gR, [[51 - up, x - 1, x + 1]], { b: b }); P.part(SHOE, [[52 - up, x - 3, x + 1], [53 - up, x - 3, x + 1]], { b: b + .2 }); }
-    function arm(sw, far) { var b = far ? -.6 : 0, x = 28 - sw; P.part(ch.cR, [[42 + by, 27, 29], [43 + by, 26 - (sw >> 2), 30 - (sw >> 2)], [44 + by, 26 - (sw >> 1), 30 - (sw >> 1)], [45 + by, x - 2, x + 2], [46 + by, x - 2, x + 2]], { b: b }); P.part(ch.gR, [[47 + by, x - 2, x + 1]], { b: b }); P.part(ch.sR, [[48 + by, x - 1, x + 1], [49 + by, x - 1, x]], { b: b }); }
+    function leg(k, far) { var x = 28 - Math.round(k[0] * .7), up = k[1], b = far ? -.6 : 0; if (!robe) { P.part(ch.cR, [[49, 26, 29], [50, Math.round((27 + x) / 2) - 1, Math.round((28 + x) / 2) + 1], [51 - up, x - 1, x + 1]], { b: b }); P.dot(ch.gR, 1, x, 51 - up); P.dot(ch.gR, 1, x - 1, 51 - up); } else P.part(WHITE, [[51 - up, x - 1, x]], { b: b - .4 }); P.part(SHOE, [[52 - up, x - 2, x + 1], [53 - up, x - 2, x + 1]], { b: b + .1 }); }
+    function arm(sw, far) { var b = far ? -.6 : 0, x = 28 - sw; P.part(ch.cR, [[44 + by, 27, 29], [45 + by, 27 - (sw >> 1), 29 - (sw >> 1)], [46 + by, x - 1, x + 1]], { b: b }); P.part(ch.gR, [[47 + by, x - 1, x + 1]], { b: b - .3 }); P.part(ch.sR, [[48 + by, x - 1, x], [49 + by, x - 1, x]], { b: b - .2 }); }
     if (T === 'tailUp') tail(P, ch, 25, 22 + hy, n, 6, { out: 2, lag: tr });
     arm(-q.arm, 1); leg(q.B, 1); leg(q.A, 0); lower(P, ch, q, 1);
-    P.part(ch.cR, [[42 + by, 25, 31], [43 + by, 24, 32], [44 + by, 24, 32], [45 + by, 24, 32], [46 + by, 24, 32]].concat(ch.tall ? [[47 + by, 24, 32]] : []), { ny: [-.5, .4] }); [[27, 42, 2], [26, 43, 2], [25, 44, 2], [24, 45, 1]].forEach(function (k) { P.dot(ch.gR, k[2], k[0], k[1] + by); }); P.dot(WHITE, 3, 26, 42 + by); P.dot(WHITE, 3, 25, 43 + by); if (ch.bottom === 'dopo') P.part(ch.gR, [[46 + by, 24, 32]], { ny: [0, 0] });
+    P.part(ch.cR, [[43 + by, 25, 30], [44 + by, 25, 31], [45 + by, 25, 31], [46 + by, 25, 31], [47 + by, 25, 31], [48 + by, 25, 31]].concat(ch.tall ? [[49 + by, 25, 31]] : []), { ny: [-.5, .3] }); [[27, 43, 2], [26, 44, 2], [25, 45, 1]].forEach(function (k) { P.dot(ch.gR, k[2], k[0], k[1] + by); }); P.dot(WHITE, 2, 26, 43 + by); P.dot(WHITE, 2, 25, 44 + by); if (ch.bottom === 'dopo') for (var x0 = 25; x0 < 32; x0++) P.dot(ch.gR, 1, x0, 47 + by);
     norigae(P, ch, 24, 46 + by, tr);
     if (q.cast) { var h = q.cast === 1 ? -3 : 0; P.part(ch.cR, [[42 + by, 24, 29], [43 + by + h, 18, 29], [44 + by + h, 17, 28], [45 + by + h, 17, 24], [46 + by + h, 18, 20]]); P.part(ch.gR, [[43 + by + h, 16, 17], [44 + by + h, 16, 17], [45 + by + h, 16, 17]]); P.part(ch.sR, [[43 + by + h, 13, 15], [44 + by + h, 13, 15]]); if (q.cast === 1) paperCharm(P, 11, 33 + by, q.glow); else [[10, 42], [8, 44], [11, 46], [6, 43]].forEach(function (k, j) { P.dot(q.glow, 3 + j % 2, k[0], k[1] + by, 1); }); } else arm(q.arm, 0);
     if (ch.hairLen === 'long' && !T) mass(P, ch.hR, [].concat.apply([], [0].map(function () { var a = []; for (var i = 0; i < 20; i++) a.push([31 + i + hy, 29 + hx + (i > 10 ? 1 : 0) + Math.round(tr * i / 12), 39 + hx + Math.round(tr * i / 9) - (i > 16 ? 1 : 0)]); return a; })), 4, { full: 1 });
     else if (ch.hairLen === 'bob' && !T) mass(P, ch.hR, [[35, 27, 38], [36, 27, 39], [37, 27, 39], [38, 27, 39], [39, 27, 39], [40, 27, 39], [41, 28, 38], [42, 28, 37]].map(function (r) { return [r[0] + hy, r[1] + hx, r[2] + hx]; }), 5, { full: 1 });
     if (T === 'ponyHi') tail(P, ch, 37 + hx, 22 + hy, n + 1, 7, { out: 5, lag: tr }); if (T === 'ponyLo') tail(P, ch, 36 + hx, 37 + hy, Math.max(8, n - 12), 6, { out: 1, lag: tr }); if (T === 'braid') tail(P, ch, 35 + hx, 37 + hy, Math.max(8, n - 15), 5, { braid: 1, lag: tr });
-    P.part(ch.sR, sh([[27, 19, 32], [28, 19, 32], [29, 19, 32], [30, 19, 32], [31, 19, 32], [32, 19, 32], [33, 19, 32], [34, 19, 32], [35, 19, 32], [36, 19, 32], [37, 18, 32], [38, 19, 31], [39, 19, 30], [40, 21, 28]], hx, hy), { ny: [0, 0], round: 0 }); var x;
-    P.dot(ch.blR, 2, 23 + hx, 39 + hy); P.dot(ch.blR, 2, 24 + hx, 39 + hy); eye(P, ch, 20 + hx, 36 + hy, 1, face, flip ? 1 : 0, 2); mouth(P, ch, 21 + hx, 40 + hy, face, 1);
+    P.part(ch.sR, sh([[28, 20, 32], [29, 20, 32], [30, 20, 32], [31, 20, 32], [32, 20, 32], [33, 20, 32], [34, 20, 32], [35, 20, 32], [36, 20, 32], [37, 20, 32], [38, 19, 31], [39, 20, 31], [40, 20, 30], [41, 21, 29], [42, 23, 28]], hx, hy), { ny: [0, 0], round: 0 }); var x;
+    P.dot(ch.blR, 2, 24 + hx, 40 + hy); P.dot(ch.blR, 2, 25 + hx, 40 + hy); eye(P, ch, 21 + hx, 37 + hy, 1, face, flip ? 1 : 0, 2); mouth(P, ch, 22 + hx, 41 + hy, face, 1);
     var map = hs === 'part28' ? (flip ? SIDE.part55 : SIDE.trident) : SIDE[hs] || SIDE.trident; paint(P, ch.hR, map, hx, hy, ch.bR); browShade(P, ch); fly(P, ch, hx, hy, 0);
-    if (hs === 'slick' || hs === 'twoblock') { P.part(ch.sR, sh([[35, 27, 28], [36, 27, 29], [37, 27, 28]], hx, hy)); P.dot(ch.sR, 0, 28 + hx, 36 + hy); }
+    if (hs === 'slick' || hs === 'twoblock') { P.part(ch.sR, sh([[36, 27, 28], [37, 27, 29], [38, 27, 28]], hx, hy)); P.dot(ch.sR, 0, 28 + hx, 37 + hy); }
     if (!T && ch.hairLen !== 'short') for (var i = 0; i < (ch.hairLen === 'long' ? 9 : 5); i++) [0, 1, 2].forEach(function (k) { P.dot(ch.hR, k === 0 ? 0 : k === 1 ? 2 : 3, 27 + k + hx, 35 + i + hy); });
     if (T === 'tailUp') tail(P, ch, 32 + hx, 22 + hy, n + 1, 7, { lag: tr, out: 2 }); if (T === 'tailDown') tail(P, ch, 31 + hx, 36 + hy, n - 8, 6, { lag: tr, out: 1 }); if (T === 'side' && !flip) tail(P, ch, 32 + hx, 27 + hy, n, 6, { lag: tr, out: 1 }); if (T === 'sideMini' && !flip) tail(P, ch, 32 + hx, 24 + hy, 9, 5, { out: 1 });
-    var G = ch.glR; if (ch.glasses) { for (i = 0; i < 4; i++) { P.dot(G, 2, 23 + hx, 36 + i + hy); if (ch.glasses === 'sun') for (x = 19; x < 23; x++) P.dot(SHOE, 1, x + hx, 36 + i + hy); } for (x = 19; x < 23; x++) P.dot(G, 1, x + hx, 40 + hy); for (x = 24; x < 28; x++) P.dot(G, 1, x + hx, 36 + hy); }
-    if (ch.eyepatch) { var K = ch.eyepatch === 'white' ? WHITE : SHOE; if (flip) P.part(K, sh([[35, 19, 22], [36, 19, 23], [37, 19, 23], [38, 19, 23], [39, 20, 22]], hx, hy)); for (i = 23; i < 38; i++) P.dot(K, 1, i + hx, 35 + hy - ((i - 23) >> 2)); }
+    var G = ch.glR; if (ch.glasses) { for (i = 0; i < 3; i++) { P.dot(G, 2, 24 + hx, 37 + i + hy); if (ch.glasses === 'sun') for (x = 20; x < 24; x++) P.dot(SHOE, 1, x + hx, 37 + i + hy); } if (ch.glasses !== 'round') for (x = 20; x < 24; x++) P.dot(G, 1, x + hx, 40 + hy); for (x = 25; x < 28; x++) P.dot(G, 1, x + hx, 37 + hy); }
+    if (ch.eyepatch) { var K = ch.eyepatch === 'white' ? WHITE : SHOE; if (flip) P.part(K, sh([[35, 19, 22], [36, 20, 23], [37, 20, 24], [38, 20, 24], [39, 20, 22]], hx, hy)); for (i = 23; i < 38; i++) P.dot(K, 1, i + hx, 35 + hy - ((i - 23) >> 2)); }
     if (ch.extra === 'horn') horn(P, 25 + hx, hy);
   }
 
@@ -253,8 +260,8 @@ window.HD = window.HD || {};
     ch.tall = ch.bottom === 'dopo' ? 2 : 0;
     var plain = !hs || ch.accent === 'norigae', hc = hs ? hs.color : '#8d8796'; if (hs && hs.id === 'baek') hc = '#e3e8f0';
     ch.hsR = ramp(hc); ch.gR = plain ? ramp('#77708a') : ch.hsR; if (hs && hs.id === 'baek' && !plain) ch.gR = ['#5f6a84', '#a3afc4', '#e3e8f0', '#fbfdff', '#ffffff'];
-    ch.cR = ch.uniform ? ramp(ch.uniform) : CLOTH; ch.cD = ch.cR.slice(); var sk = mix(ch.skin, '#fff8f4', .4); ch.sR = [mix(sk, '#7a3a50', .5), mix(sk, '#c98a8e', .38), sk, mix(sk, '#ffffff', .4), '#ffffff'];
-    var hb = ch.hair === '#2b2321' ? '#3a3644' : ch.hair; function hair(b) { return [mix(b, '#0d0918', .66), mix(b, '#1c1434', .32), b, mix(b, '#fff8f0', .2), mix(mix(b, '#ffe9b8', .6), '#ffffff', .35)]; } ch.hR = hair(hb); ch.bR = ch.hairBridge ? hair(ch.hairBridge) : null;
+    ch.cR = ch.uniform ? ramp(ch.uniform) : CLOTH; ch.cD = ch.cR.slice(); var sk = mix(mix(ch.skin, '#fff8f4', .36), '#d9d3d6', .2); ch.sR = [mix(sk, '#7a3a50', .5), mix(sk, '#c98a8e', .38), sk, mix(sk, '#ffffff', .4), '#ffffff'];
+    var hb = ch.hair === '#2b2321' ? '#3a3644' : ch.hair; function hair(b) { var v = rgb(b), g = '#' + v.map(function () { return ('0' + Math.round(v[0] * .3 + v[1] * .59 + v[2] * .11).toString(16)).slice(-2); }).join(''); b = mix(mix(b, g, .2), '#b8aaa4', .1); return [mix(b, '#14101c', .58), mix(b, '#1a1526', .42), mix(b, '#1e1a2c', .06), mix(b, '#d8d0cc', .2), mix(mix(b, '#ffe9b8', .6), '#ffffff', .35), mix(b, '#3a2030', .24)]; } ch.hR = hair(hb); ch.bR = ch.hairBridge ? hair(ch.hairBridge) : null;
     ch.glR = ramp(ch.glassColor); ch.lash = [mix(hb, '#0c0814', .88)]; ch.eR = [ch.eyeL, ch.eyeR || ch.eyeL].map(function (e) { return [mix(e, '#0c0818', .72), mix(e, '#150c28', .3), mix(e, '#ffffff', .18), mix(e, '#ffffff', .6)]; }); var bl = mix(sk, '#f0647c', .3); ch.blR = [bl, bl, bl, bl, bl];
     ch.pp = {}; ch.hb = {}; ch.hn = 0; return ch;
   };
