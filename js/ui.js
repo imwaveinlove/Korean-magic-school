@@ -23,6 +23,7 @@
   }
   function header(who, face) {
     var box = $('talk'), nar = !who; box.hidden = false; box.classList.toggle('nar', nar); $('choices').innerHTML = ''; $('next').hidden = true; $('line').textContent = '';
+    H.spk = { ch: who === '{n}' ? H.me : H.CAST[who], face: face || 'o', typing: false };   // 맵의 도트도 같은 표정을 짓는다
     if (nar) return;
     var ch = who === '{n}' ? H.me : H.CAST[who], hs = ch && H.HOUSES[ch.house];
     box.style.setProperty('--fc', hs ? (hs.id === 'baek' ? '#c3ccd6' : hs.light) : '#b9b2c4'); box.style.setProperty('--fd', hs ? hs.dark : '#5d5768');
@@ -32,8 +33,8 @@
     text = fill(text);
     return new Promise(function (done) {
       var box = $('talk'), line = $('line'), i = 0, t;
-      header(who, face);
-      function end() { clearInterval(t); i = text.length; line.textContent = text; $('next').hidden = false; }
+      header(who, face); H.spk.typing = true;
+      function end() { clearInterval(t); H.spk.typing = false; i = text.length; line.textContent = text; $('next').hidden = false; }
       t = setInterval(function () { i++; line.textContent = text.slice(0, i); if (i % 3 === 1 && who) H.sfx('talk'); if (i >= text.length) end(); }, 26);
       advance = function () { if (i < text.length) return end(); advance = null; box.hidden = true; done(); };
       if (H.auto) { end(); setTimeout(advance, 0); }
